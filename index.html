@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manpower Command Center — Site DBA | Cipta Kridatama</title>
+  <title>Manpower Manager — Site DBA | Cipta Kridatama</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b1120" />
   <style>
@@ -61,34 +61,13 @@
     .btn-danger:hover { background: rgba(244,63,94,0.3); }
     .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
 
-    /* 6 Pillars Hub Grid */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; margin-bottom: 14px;
     }
-    .pillar-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.16s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .pillar-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .pillar-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(56,189,248,0.45), 0 10px 24px rgba(2,132,199,0.16);
-      background: linear-gradient(160deg, rgba(56,189,248,0.1), var(--panel));
-    }
-    .pillar-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .pillar-title { font-size: 1rem; font-weight: 800; margin: 6px 0 4px; display: flex; align-items: center; gap: 6px; }
-    .pillar-metric { font-size: 1.45rem; font-weight: 900; margin: 4px 0; }
-    .pillar-sub { font-size: 0.74rem; color: var(--muted); }
-    .pillar-cta { margin-top: 10px; font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+    .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
 
     .sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .sub-tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
@@ -106,7 +85,7 @@
 
     .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 1080px) {
-      .layout.with-panel { grid-template-columns: 1.55fr 1fr; }
+      .layout.with-panel { grid-template-columns: 1.5fr 1.05fr; }
     }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .table-wrap { overflow-x: auto; }
@@ -142,13 +121,29 @@
     .item-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
     .item-meta { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-    .pillar-summary-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px; margin-bottom: 12px;
+    /* Individual 6-Pillar Grid inside Operator Scouting Panel */
+    .op-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
     }
-    .mini-kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    .mini-kpi .l { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
-    .mini-kpi .v { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .op-pillar-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .op-pillar-card:hover { border-color: var(--accent); }
+    .op-pillar-card.active {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.12);
+    }
+    .op-pillar-name { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .op-pillar-val { font-size: 1rem; font-weight: 800; margin-top: 3px; }
+    .op-pillar-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Modal */
     .modal-backdrop {
@@ -182,9 +177,9 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>⛏️ Manpower Command Center — Site DBA</h1>
+        <h1>Manpower Manager — Site DBA</h1>
         <p>
-          Cipta Kridatama • 6-Pillar Operational &amp; Manpower Control
+          Cipta Kridatama • Performance, Punishment &amp; Credit Score
           <span class="badge badge-mtd">MTD (Desember 2026)</span>
           <span id="connBadge" class="badge badge-online">● Online</span>
           <span id="queueBadge" class="badge hidden" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);">⏳ 0 Pending</span>
@@ -192,27 +187,20 @@
       </div>
       <div class="header-actions">
         <button id="btnSync">🔄 Sync</button>
-        <button id="btnAddPillarEntry" class="btn-primary">＋ Input Data Pilar</button>
+        <button id="btnAddOperator" class="btn-gold">👤 + Operator</button>
+        <button id="btnAddPunishment" class="btn-danger">⚖ + Punishment</button>
+        <button id="btnAddHistory" class="btn-primary">＋ Catatan Perilaku</button>
       </div>
     </header>
 
-    <!-- 6 PILAR UTAMA -->
-    <section class="pillars-grid" id="pillarsGrid"></section>
+    <div class="kpi-grid" id="kpiGrid"></div>
 
-    <!-- ========================================================== -->
-    <!-- MODUL 1: ATTITUDE (DASHBOARD MANPOWER & CREDIT SCORE)     -->
-    <!-- ========================================================== -->
     <div id="moduleAttitude">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <div class="sub-tabs" style="margin-bottom:0;">
-          <button class="sub-tab active" data-att-tab="roster">📋 Squad Roster &amp; Credit Score</button>
+          <button class="sub-tab active" data-att-tab="roster">📋 Squad Roster</button>
           <button class="sub-tab" data-att-tab="history">🕒 Riwayat Perilaku (11 Kategori)</button>
           <button class="sub-tab" data-att-tab="operators">👥 Kelola Operator &amp; Bulk Upload</button>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btnAddOperator" class="btn-gold btn-sm">👤 + Operator</button>
-          <button id="btnAddPunishment" class="btn-danger btn-sm">⚖ + Punishment</button>
-          <button id="btnAddHistory" class="btn-primary btn-sm">＋ Catatan Perilaku</button>
         </div>
       </div>
 
@@ -276,7 +264,7 @@
         <button id="btnResetHistory">Reset</button>
       </div>
 
-      <!-- Sub-View 1: Roster + Player Card -->
+      <!-- Sub-View 1: Roster + Individual Operator 6-Pillar Scouting Panel -->
       <div id="attViewRoster" class="layout">
         <div class="card table-wrap">
           <table>
@@ -317,7 +305,7 @@
       <div id="attViewOperators" class="hidden">
         <div class="card" style="padding:14px;margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <strong>📥 Bulk Upload Operator (CSV / Format Baris)</strong>
+            <strong>Bulk Upload Operator (CSV / Format Baris)</strong>
             <input type="file" id="csvFileInput" accept=".csv,.txt" style="font-size:0.78rem;" />
           </div>
           <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;">
@@ -347,39 +335,23 @@
         </div>
       </div>
     </div>
-
-    <!-- ========================================================== -->
-    <!-- MODUL 2–6: PRODUCTIVITY, ABSENSI, SAFETY, SMU KERJA, ABUSE -->
-    <!-- ========================================================== -->
-    <div id="moduleOtherPillar" class="hidden">
-      <div class="pillar-summary-strip" id="otherKpiStrip"></div>
-
-      <div class="filter-bar">
-        <input type="search" id="pSearch" placeholder="Cari Nama / SN / Unit / Keterangan..." />
-        <select id="pShiftFilter">
-          <option value="">Semua Shift</option>
-          <option value="DS">DS</option>
-          <option value="NS">NS</option>
-        </select>
-        <button id="btnAddOtherRecord" class="btn-primary btn-sm">＋ Tambah Catatan</button>
-      </div>
-
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr id="otherTableHead"></tr>
-          </thead>
-          <tbody id="otherTableBody"></tbody>
-        </table>
-      </div>
-    </div>
   </div>
 
-  <!-- Modal Input Data Pilar Non-Attitude -->
+  <!-- Modal Input Data Pilar Individual Operator -->
   <div id="otherModal" class="modal-backdrop">
     <div class="modal">
-      <h3 id="otherModalTitle">Input Data Pilar</h3>
+      <h3 id="otherModalTitle">Input Data Pilar Operator</h3>
       <form id="otherForm">
+        <div class="form-group">
+          <label>Pilar *</label>
+          <select id="oPillarSelect" required>
+            <option value="productivity">Productivity</option>
+            <option value="absensi">Absensi</option>
+            <option value="safety">Safety Accountability</option>
+            <option value="smu">SMU Kerja</option>
+            <option value="abuse">Abuse</option>
+          </select>
+        </div>
         <div class="form-group">
           <label>Operator *</label>
           <select id="oOperator" required></select>
@@ -464,7 +436,7 @@
   <!-- Modal Tambah Punishment -->
   <div id="punishmentModal" class="modal-backdrop">
     <div class="modal">
-      <h3>⚖ Rekaman Punishment</h3>
+      <h3>Rekaman Punishment</h3>
       <form id="punishmentForm">
         <div class="form-group">
           <label>Operator *</label>
@@ -574,7 +546,7 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwdn6Ujj2DmVLpO8hTVrWXZdRwxZynqeiwZZ_A1NTD6c9SMxRre7zagOL3bkVnGQbHIlw/exec';
 
-    const PILLARS = [
+    const INDIVIDUAL_PILLARS = [
       { id: 'productivity', icon: '⚡', title: 'Productivity', color: 'var(--emerald)' },
       { id: 'absensi', icon: '🗓️', title: 'Absensi', color: 'var(--accent)' },
       { id: 'safety', icon: '🛡️', title: 'Safety Accountability', color: 'var(--gold)' },
@@ -592,9 +564,9 @@
 
     const PUNISHMENT_POINTS = { 'Coaching': 5, 'SP Lisan': 5, 'SP1': 10, 'SP2': 10, 'SP3': 20 };
 
-    const STORAGE_KEY = 'manpower_dba_hub_v1';
-    const QUEUE_KEY = 'manpower_dba_hub_queue';
-    const PHOTO_CACHE_KEY = 'manpower_dba_hub_photos';
+    const STORAGE_KEY = 'manpower_dba_hub_v2';
+    const QUEUE_KEY = 'manpower_dba_hub_queue_v2';
+    const PHOTO_CACHE_KEY = 'manpower_dba_hub_photos_v2';
 
     const SEED_OPERATORS = [
       { id: 'OP-01', sn: '100421', name: 'Budi Santoso', role: 'Senior Operator', unit: 'OHT 777', shift: 'DS', tenure: '5 Tahun', simper: 'SIMPER OHT 777 (Aktif)' },
@@ -614,33 +586,33 @@
 
     const SEED_PILLAR_DATA = {
       productivity: [
-        { id: 'PR-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricLabel: 'Ritase / Tonase', metricValue: '142 Rit (1.840 BCM)', status: 'On Target', note: 'Hauling front pit A' },
-        { id: 'PR-2', operatorId: 'OP-02', date: '2026-12-16', shift: 'DS', metricLabel: 'Produktivitas Digging', metricValue: '2.150 BCM', status: 'Above Target', note: 'Loading OHT lancar' }
+        { id: 'PR-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricValue: '142 Rit (1.840 BCM)', status: 'On Target', note: 'Hauling front pit A' },
+        { id: 'PR-2', operatorId: 'OP-02', date: '2026-12-16', shift: 'DS', metricValue: '2.150 BCM', status: 'Above Target', note: 'Loading OHT lancar' }
       ],
       absensi: [
-        { id: 'AB-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricLabel: 'Status Kehadiran', metricValue: 'Hadir (M)', status: 'Hadir', note: 'On time' },
-        { id: 'AB-2', operatorId: 'OP-03', date: '2026-12-16', shift: 'NS', metricLabel: 'Status Kehadiran', metricValue: 'Sakit (S)', status: 'Sakit', note: 'Surat dokter klinik site' }
+        { id: 'AB-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricValue: 'Hadir Tepat Waktu (M)', status: 'Hadir', note: 'On time' },
+        { id: 'AB-2', operatorId: 'OP-03', date: '2026-12-16', shift: 'NS', metricValue: 'Sakit (SKD)', status: 'Sakit', note: 'Surat dokter klinik site' }
       ],
       safety: [
-        { id: 'SF-1', operatorId: 'OP-02', date: '2026-12-16', shift: 'DS', metricLabel: 'Hazard & P5M Compliance', metricValue: '3 Hazard Report • P5M OK', status: 'Compliant', note: 'Perbaikan bundwall akses' }
+        { id: 'SF-1', operatorId: 'OP-02', date: '2026-12-16', shift: 'DS', metricValue: '3 Hazard Report • P5M OK', status: 'Compliant', note: 'Perbaikan bundwall akses' }
       ],
       smu: [
-        { id: 'SM-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricLabel: 'SMU Aktual / Plan', metricValue: '9.4 / 10.0 Jam (94%)', status: 'Baik', note: 'Refueling 25 menit' },
-        { id: 'SM-2', operatorId: 'OP-04', date: '2026-12-16', shift: 'DS', metricLabel: 'SMU Aktual / Plan', metricValue: '8.2 / 10.0 Jam (82%)', status: 'Perlu Evaluasi', note: 'Standby antre unit' }
+        { id: 'SM-1', operatorId: 'OP-01', date: '2026-12-16', shift: 'DS', metricValue: '9.4 / 10.0 Jam (94%)', status: 'Baik', note: 'Refueling 25 menit' },
+        { id: 'SM-2', operatorId: 'OP-04', date: '2026-12-16', shift: 'DS', metricValue: '8.2 / 10.0 Jam (82%)', status: 'Perlu Evaluasi', note: 'Standby antre unit' }
       ],
       abuse: [
-        { id: 'ABU-1', operatorId: 'OP-03', date: '2026-12-14', shift: 'NS', metricLabel: 'Jenis Indikasi Abuse', metricValue: 'Idle Berlebih (>45 mnt)', status: 'Review', note: 'AC menyala saat parkir lama' }
+        { id: 'ABU-1', operatorId: 'OP-03', date: '2026-12-14', shift: 'NS', metricValue: 'Idle Berlebih (>45 mnt)', status: 'Review', note: 'AC menyala saat parkir lama' }
       ]
     };
 
     let state = {
-      activePillar: 'attitude', // Default atau klik pilar mana saja; klik Attitude membuka dashboard ini
       operators: [],
       history: [],
       punishments: [],
       pillarData: { productivity: [], absensi: [], safety: [], smu: [], abuse: [] },
       photoMap: {},
       selectedOpId: null,
+      selectedOpPillar: 'attitude',
       pendingDelete: null,
       pendingCompressedPhoto: null
     };
@@ -652,6 +624,7 @@
 
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._t);
@@ -717,18 +690,21 @@
       const badge = document.getElementById('connBadge');
       const qBadge = document.getElementById('queueBadge');
       const online = navigator.onLine;
-      badge.textContent = online ? '● Online' : '● Offline';
-      badge.className = 'badge ' + (online ? 'badge-online' : 'badge-offline');
-      const qLen = getQueue().length;
-      if (qLen > 0) {
-        qBadge.textContent = `⏳ ${qLen} Pending`;
-        qBadge.classList.remove('hidden');
-      } else {
-        qBadge.classList.add('hidden');
+      if (badge) {
+        badge.textContent = online ? '● Online' : '● Offline';
+        badge.className = 'badge ' + (online ? 'badge-online' : 'badge-offline');
+      }
+      if (qBadge) {
+        const qLen = getQueue().length;
+        if (qLen > 0) {
+          qBadge.textContent = `⏳ ${qLen} Pending`;
+          qBadge.classList.remove('hidden');
+        } else {
+          qBadge.classList.add('hidden');
+        }
       }
     }
 
-    // ====== KOMPRESI FOTO ======
     function compressImageFile(file, maxSize = 480, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -757,7 +733,6 @@
       });
     }
 
-    // ====== SYNC GAS ======
     async function postToGas(payload) {
       const res = await fetch(GAS_URL, {
         method: 'POST',
@@ -777,7 +752,7 @@
       for (const item of q) {
         try {
           const data = await postToGas(item);
-          if (!data.ok) remaining.push(item);
+          if (!data || !data.ok) remaining.push(item);
         } catch (e) {
           remaining.push(item);
         }
@@ -794,7 +769,7 @@
         await flushQueue();
         const res = await fetch(`${GAS_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store', redirect: 'follow' });
         const data = JSON.parse(await res.text());
-        if (data.ok) {
+        if (data && data.ok) {
           if (Array.isArray(data.operators) && data.operators.length) state.operators = data.operators;
           if (Array.isArray(data.history)) state.history = data.history;
           if (Array.isArray(data.punishments)) state.punishments = data.punishments;
@@ -812,11 +787,10 @@
       if (!navigator.onLine) { enqueue(payload); return; }
       try {
         const data = await postToGas(payload);
-        if (!data.ok) enqueue(payload);
+        if (!data || !data.ok) enqueue(payload);
       } catch (e) { enqueue(payload); }
     }
 
-    // ====== ATTITUDE SCORE ======
     function getOpStats(opId) {
       const counts = {};
       CATEGORIES.forEach(c => counts[c] = 0);
@@ -837,68 +811,21 @@
       return { counts, totalIncidents, punList, punDeduction, latestPunishment, score, status, label, records };
     }
 
-    // ====== RENDER 6 PILLARS HUB ======
-    function renderPillarsHub() {
-      const avgScore = state.operators.length
-        ? (state.operators.reduce((a, o) => a + getOpStats(o.id).score, 0) / state.operators.length).toFixed(1)
-        : '0.0';
+    function renderKPIs() {
+      const totalOp = state.operators.length;
+      const stats = state.operators.map(o => getOpStats(o.id));
+      const avg = totalOp ? (stats.reduce((a, b) => a + b.score, 0) / totalOp).toFixed(1) : '0.0';
+      const crit = stats.filter(s => s.score < 90).length;
 
-      const cardsMeta = {
-        productivity: {
-          val: `${state.pillarData.productivity.length} Log`,
-          sub: 'Ritase, tonase & capaian kerja MTD',
-          cta: 'Buka Productivity →'
-        },
-        absensi: {
-          val: `${state.pillarData.absensi.length} Record`,
-          sub: 'Kehadiran, sakit, izin & cuti shift',
-          cta: 'Buka Absensi →'
-        },
-        safety: {
-          val: `${state.pillarData.safety.length} Laporan`,
-          sub: 'P5M, APD & hazard accountability',
-          cta: 'Buka Safety Accountability →'
-        },
-        smu: {
-          val: `${state.pillarData.smu.length} Log SMU`,
-          sub: 'Service meter unit aktual vs rencana',
-          cta: 'Buka SMU Kerja →'
-        },
-        attitude: {
-          val: `${avgScore} Avg`,
-          sub: `${state.history.length} catatan • ${state.punishments.length} punishment`,
-          cta: 'Buka Dashboard Attitude (FM) →'
-        },
-        abuse: {
-          val: `${state.pillarData.abuse.length} Kasus`,
-          sub: 'Monitoring indikasi penyalahgunaan',
-          cta: 'Buka Abuse →'
-        }
-      };
-
-      document.getElementById('pillarsGrid').innerHTML = PILLARS.map(p => {
-        const m = cardsMeta[p.id];
-        const active = state.activePillar === p.id ? 'active' : '';
-        return `
-          <div class="pillar-card ${active}" data-pillar="${p.id}">
-            <div class="pillar-top">
-              <span>${p.icon} Pilar Operasional</span>
-              <span>MTD</span>
-            </div>
-            <div class="pillar-title">${esc(p.title)}</div>
-            <div class="pillar-metric" style="color:${p.color}">${esc(m.val)}</div>
-            <div class="pillar-sub">${esc(m.sub)}</div>
-            <div class="pillar-cta">${esc(m.cta)}</div>
-          </div>
-        `;
-      }).join('');
-
-      const isAtt = state.activePillar === 'attitude';
-      document.getElementById('moduleAttitude').classList.toggle('hidden', !isAtt);
-      document.getElementById('moduleOtherPillar').classList.toggle('hidden', isAtt);
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Operator</div><div class="kpi-value">${totalOp}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rata-rata Credit Score</div><div class="kpi-value" style="color:var(--emerald)">${avg}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Catatan MTD</div><div class="kpi-value" style="color:var(--gold)">${state.history.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rekaman Punishment</div><div class="kpi-value" style="color:var(--rose)">${state.punishments.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Operator Kritis (&lt;90)</div><div class="kpi-value" style="color:var(--rose)">${crit}</div></div>
+      `;
     }
 
-    // ====== RENDER ATTITUDE MODULE ======
     function renderRoster() {
       const q = document.getElementById('fSearch').value.trim().toLowerCase();
       const unit = document.getElementById('fUnit').value;
@@ -909,7 +836,11 @@
       const rows = state.operators
         .map(op => ({ op, st: getOpStats(op.id) }))
         .filter(({ op, st }) => {
-          if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q) || (op.simper || '').toLowerCase().includes(q))) return false;
+          if (q && !(
+            op.name.toLowerCase().includes(q) ||
+            op.sn.toLowerCase().includes(q) ||
+            (op.simper || '').toLowerCase().includes(q)
+          )) return false;
           if (unit && op.unit !== unit) return false;
           if (shift && op.shift !== shift) return false;
           if (punFilter && (!st.latestPunishment || st.latestPunishment.type !== punFilter)) return false;
@@ -963,6 +894,106 @@
       return `<svg width="260" height="230" viewBox="0 0 260 230">${grid}${axes}<polygon points="${pts.join(' ')}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/></svg>`;
     }
 
+    function getOperatorPillarSummary(op, st) {
+      const pRows = (pid) => (state.pillarData[pid] || []).filter(r => r.operatorId === op.id);
+      const prod = pRows('productivity');
+      const abs = pRows('absensi');
+      const saf = pRows('safety');
+      const smu = pRows('smu');
+      const abu = pRows('abuse');
+
+      return {
+        productivity: {
+          val: prod.length ? prod[prod.length - 1].metricValue : 'Belum ada log',
+          sub: `${prod.length} catatan MTD`
+        },
+        absensi: {
+          val: abs.length ? abs[abs.length - 1].status : 'Hadir (Default)',
+          sub: `${abs.length} record shift`
+        },
+        safety: {
+          val: `${saf.length} Laporan`,
+          sub: saf.length ? saf[saf.length - 1].metricValue : 'P5M / APD / Hazard'
+        },
+        smu: {
+          val: smu.length ? smu[smu.length - 1].metricValue : 'Belum ada SMU',
+          sub: `${smu.length} log SMU MTD`
+        },
+        attitude: {
+          val: `Score ${st.score}`,
+          sub: `${st.totalIncidents} insiden • Pun: ${st.latestPunishment ? st.latestPunishment.type : 'Nihil'}`
+        },
+        abuse: {
+          val: `${abu.length} Kasus`,
+          sub: abu.length ? abu[abu.length - 1].metricValue : 'Tidak ada temuan'
+        }
+      };
+    }
+
+    function renderIndividualPillarDetail(op, st) {
+      const pid = state.selectedOpPillar || 'attitude';
+      const pMeta = INDIVIDUAL_PILLARS.find(p => p.id === pid) || INDIVIDUAL_PILLARS[4];
+
+      if (pid === 'attitude') {
+        const punHtml = st.punList.length ? st.punList.map(p => {
+          const pts = PUNISHMENT_POINTS[p.type] || Number(p.points) || 0;
+          return `
+            <div class="item-box">
+              <div>
+                <strong style="color:#fda4af;">${esc(p.type)} (-${pts} Poin)</strong>
+                <div class="item-meta">${esc(p.date)} ${p.note ? '• ' + esc(p.note) : ''}</div>
+              </div>
+              <button class="btn-sm btn-danger" data-del-pun="${esc(p.id)}">Hapus</button>
+            </div>
+          `;
+        }).join('') : '<div class="item-meta">Belum ada rekaman punishment.</div>';
+
+        const histHtml = st.records.length ? st.records.slice().sort((a, b) => b.date.localeCompare(a.date)).map(r => `
+          <div class="item-box">
+            <div>
+              <strong>${esc(r.category)} (-1)</strong>
+              <div class="item-meta">${esc(r.date)} • Shift ${esc(r.shift)} ${r.note ? '• ' + esc(r.note) : ''}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn-sm" data-edit-hist="${esc(r.id)}">Edit</button>
+              <button class="btn-sm btn-danger" data-del-hist="${esc(r.id)}">Hapus</button>
+            </div>
+          </div>
+        `).join('') : '<div class="item-meta">Belum ada catatan perilaku MTD.</div>';
+
+        return `
+          <div class="radar-wrap">${buildRadarSVG(st.counts)}</div>
+          <div class="sec-title"><span>Rekaman Punishment</span><button class="btn-sm btn-danger" id="btnPanelAddPun">+ Punishment</button></div>
+          ${punHtml}
+          <div class="sec-title"><span>Catatan Perilaku MTD</span><button class="btn-sm btn-primary" id="btnPanelAddHist">+ Catatan</button></div>
+          ${histHtml}
+        `;
+      }
+
+      const rows = (state.pillarData[pid] || [])
+        .filter(r => r.operatorId === op.id)
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const listHtml = rows.length ? rows.map(r => `
+        <div class="item-box">
+          <div>
+            <strong>${esc(r.metricValue)}</strong>
+            <div class="item-meta">${esc(r.date)} • Shift ${esc(r.shift)} • Status: <b>${esc(r.status)}</b> ${r.note ? '• ' + esc(r.note) : ''}</div>
+          </div>
+          <button class="btn-sm btn-danger" data-del-pillar="${esc(pid)}" data-del-id="${esc(r.id)}">Hapus</button>
+        </div>
+      `).join('') : `<div class="item-meta">Belum ada data ${esc(pMeta.title)} untuk ${esc(op.name)}.</div>`;
+
+      return `
+        <div class="sec-title">
+          <span>${pMeta.icon} Detail ${esc(pMeta.title)} — ${esc(op.name)}</span>
+          <button class="btn-sm btn-primary" id="btnPanelAddPillar">+ Input ${esc(pMeta.title)}</button>
+        </div>
+        ${listHtml}
+      `;
+    }
+
     function renderPlayerPanel() {
       const panel = document.getElementById('playerPanel');
       const layout = document.getElementById('attViewRoster');
@@ -979,44 +1010,31 @@
         return;
       }
       const st = getOpStats(op.id);
+      const pSum = getOperatorPillarSummary(op, st);
       layout.classList.add('with-panel');
       panel.classList.add('open');
 
       const photoUrl = resolveOperatorPhoto(op);
-      const initials = op.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      const initials = (op.name || 'OP').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
       const avatarHtml = photoUrl ? `<img src="${esc(photoUrl)}" alt="${esc(op.name)}" onerror="this.remove()" />` : initials;
 
-      const punHtml = st.punList.length ? st.punList.map(p => {
-        const pts = PUNISHMENT_POINTS[p.type] || Number(p.points) || 0;
+      const sixPillarCardsHtml = INDIVIDUAL_PILLARS.map(p => {
+        const info = pSum[p.id];
+        const active = (state.selectedOpPillar || 'attitude') === p.id ? 'active' : '';
         return `
-          <div class="item-box">
-            <div>
-              <strong style="color:#fda4af;">${esc(p.type)} (-${pts} Poin)</strong>
-              <div class="item-meta">${esc(p.date)} ${p.note ? '• ' + esc(p.note) : ''}</div>
-            </div>
-            <button class="btn-sm btn-danger" data-del-pun="${esc(p.id)}">Hapus</button>
+          <div class="op-pillar-card ${active}" data-op-pillar="${p.id}">
+            <div class="op-pillar-name">${p.icon} ${esc(p.title)}</div>
+            <div class="op-pillar-val" style="color:${p.color}">${esc(info.val)}</div>
+            <div class="op-pillar-sub">${esc(info.sub)}</div>
           </div>
         `;
-      }).join('') : '<div class="item-meta">Belum ada rekaman punishment.</div>';
-
-      const histHtml = st.records.length ? st.records.slice().sort((a, b) => b.date.localeCompare(a.date)).map(r => `
-        <div class="item-box">
-          <div>
-            <strong>${esc(r.category)} (-1)</strong>
-            <div class="item-meta">${esc(r.date)} • Shift ${esc(r.shift)} ${r.note ? '• ' + esc(r.note) : ''}</div>
-          </div>
-          <div style="display:flex;gap:4px;">
-            <button class="btn-sm" data-edit-hist="${esc(r.id)}">Edit</button>
-            <button class="btn-sm btn-danger" data-del-hist="${esc(r.id)}">Hapus</button>
-          </div>
-        </div>
-      `).join('') : '<div class="item-meta">Belum ada catatan perilaku MTD.</div>';
+      }).join('');
 
       panel.innerHTML = `
         <div class="bio-top">
           <div class="avatar-box">${avatarHtml}</div>
           <div style="flex:1;">
-            <div style="font-size:0.68rem;color:var(--accent);font-weight:700;text-transform:uppercase;">Biodata &amp; Scouting Report</div>
+            <div style="font-size:0.68rem;color:var(--accent);font-weight:700;text-transform:uppercase;">Biodata &amp; 6 Pilar Operator</div>
             <h2 style="margin:2px 0;font-size:1.1rem;">${esc(op.name)}</h2>
             <div style="font-size:0.75rem;color:var(--muted);">SN: <b>${esc(op.sn)}</b> • ${esc(op.role)}</div>
             <div style="margin-top:6px;">
@@ -1037,14 +1055,28 @@
           <div><span>Potongan Pun.:</span> <b>-${st.punDeduction} Poin</b></div>
           <div style="grid-column:1/-1;"><span>SIMPER / Keahlian:</span> <b>${esc(op.simper || '-')}</b></div>
         </div>
-        <div class="radar-wrap">${buildRadarSVG(st.counts)}</div>
-        <div class="sec-title"><span>⚖ Rekaman Punishment</span><button class="btn-sm btn-danger" id="btnPanelAddPun">+ Punishment</button></div>
-        ${punHtml}
-        <div class="sec-title"><span>🕒 Catatan Perilaku MTD</span><button class="btn-sm btn-primary" id="btnPanelAddHist">+ Catatan</button></div>
-        ${histHtml}
+
+        <div class="sec-title"><span>6 Pilar Individu (${esc(op.name)})</span></div>
+        <div class="op-pillars-grid">${sixPillarCardsHtml}</div>
+
+        <div id="opPillarDetailBody">${renderIndividualPillarDetail(op, st)}</div>
       `;
-      document.getElementById('btnPanelAddPun').addEventListener('click', () => openPunishmentModal(op.id));
-      document.getElementById('btnPanelAddHist').addEventListener('click', () => openHistoryModal(null, op.id));
+
+      panel.querySelectorAll('[data-op-pillar]').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedOpPillar = card.dataset.opPillar;
+          renderPlayerPanel();
+        });
+      });
+
+      const btnPun = document.getElementById('btnPanelAddPun');
+      if (btnPun) btnPun.addEventListener('click', () => openPunishmentModal(op.id));
+
+      const btnHist = document.getElementById('btnPanelAddHist');
+      if (btnHist) btnHist.addEventListener('click', () => openHistoryModal(null, op.id));
+
+      const btnPil = document.getElementById('btnPanelAddPillar');
+      if (btnPil) btnPil.addEventListener('click', () => openOtherModal(state.selectedOpPillar, op.id));
     }
 
     function renderHistoryTable() {
@@ -1106,93 +1138,23 @@
       `).join('');
     }
 
-    // ====== RENDER 5 PILAR LAINNYA ======
-    function renderOtherPillar() {
-      const pId = state.activePillar;
-      if (pId === 'attitude') return;
-      const pMeta = PILLARS.find(x => x.id === pId);
-      const rows = state.pillarData[pId] || [];
-      const opMap = Object.fromEntries(state.operators.map(o => [o.id, o]));
-
-      document.getElementById('otherKpiStrip').innerHTML = `
-        <div class="mini-kpi"><div class="l">Pilar Aktif</div><div class="v" style="color:${pMeta.color}">${esc(pMeta.title)}</div></div>
-        <div class="mini-kpi"><div class="l">Total Catatan MTD</div><div class="v">${rows.length}</div></div>
-        <div class="mini-kpi"><div class="l">Operator Terpantau</div><div class="v">${state.operators.length}</div></div>
-      `;
-
-      document.getElementById('otherTableHead').innerHTML = `
-        <th>Tanggal</th>
-        <th>Operator</th>
-        <th>Shift</th>
-        <th>Capaian / Indikator</th>
-        <th>Status</th>
-        <th>Catatan</th>
-        <th>Aksi</th>
-      `;
-
-      const q = document.getElementById('pSearch').value.trim().toLowerCase();
-      const sh = document.getElementById('pShiftFilter').value;
-
-      const filtered = rows.filter(r => {
-        const op = opMap[r.operatorId] || { name: '', sn: '', unit: '' };
-        if (sh && r.shift !== sh) return false;
-        if (q && !(
-          op.name.toLowerCase().includes(q) ||
-          op.sn.toLowerCase().includes(q) ||
-          op.unit.toLowerCase().includes(q) ||
-          (r.metricValue || '').toLowerCase().includes(q) ||
-          (r.note || '').toLowerCase().includes(q)
-        )) return false;
-        return true;
-      });
-
-      const tbody = document.getElementById('otherTableBody');
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Belum ada data pada pilar ini.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(r => {
-        const op = opMap[r.operatorId] || { name: 'Unknown', sn: '-', unit: '-' };
-        return `
-          <tr>
-            <td>${esc(r.date)}</td>
-            <td><strong>${esc(op.name)}</strong> <span style="color:var(--muted)">(${esc(op.sn)} • ${esc(op.unit)})</span></td>
-            <td><span class="badge">${esc(r.shift)}</span></td>
-            <td><strong>${esc(r.metricValue)}</strong></td>
-            <td><span class="badge">${esc(r.status)}</span></td>
-            <td>${esc(r.note || '-')}</td>
-            <td><button class="btn-sm btn-danger" data-del-pillar="${esc(pId)}" data-del-id="${esc(r.id)}">Hapus</button></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
     function renderAll() {
-      renderPillarsHub();
+      renderKPIs();
       renderRoster();
       renderPlayerPanel();
       renderHistoryTable();
       renderOperatorsTable();
-      renderOtherPillar();
     }
 
-    // ====== MODALS ======
     function populateOperatorSelect(selId, prefillId = null) {
       const el = document.getElementById(selId);
       el.innerHTML = state.operators.map(o => `<option value="${esc(o.id)}">${esc(o.name)} (SN: ${esc(o.sn)})</option>`).join('');
-      if (prefillId) el.value = prefillId;
+      if (prefillId && state.operators.some(o => o.id === prefillId)) {
+        el.value = prefillId;
+      }
     }
 
-    function openOtherModal() {
-      const pId = state.activePillar;
-      const pMeta = PILLARS.find(x => x.id === pId);
-      populateOperatorSelect('oOperator', state.selectedOpId);
-      document.getElementById('otherModalTitle').textContent = `Input Data — ${pMeta.title}`;
-      document.getElementById('oDate').value = todayStr();
-      document.getElementById('oShift').value = 'DS';
-      document.getElementById('oNote').value = '';
-
+    function renderOtherDynamicFields(pId) {
       const dyn = document.getElementById('oDynamicFields');
       if (pId === 'productivity') {
         dyn.innerHTML = `
@@ -1225,6 +1187,19 @@
           <label style="margin-top:8px;">Status</label>
           <select id="oStatus"><option>Review</option><option>Tindak Lanjut</option><option>Clear</option></select>`;
       }
+    }
+
+    function openOtherModal(prefillPillar = 'productivity', prefillOpId = null) {
+      const pId = (prefillPillar && prefillPillar !== 'attitude') ? prefillPillar : 'productivity';
+      const pMeta = INDIVIDUAL_PILLARS.find(x => x.id === pId) || INDIVIDUAL_PILLARS[0];
+      document.getElementById('oPillarSelect').value = pId;
+      populateOperatorSelect('oOperator', prefillOpId || state.selectedOpId);
+      document.getElementById('otherModalTitle').textContent = `Input Data — ${pMeta.title}`;
+      document.getElementById('oDate').value = todayStr();
+      const targetOp = state.operators.find(o => o.id === document.getElementById('oOperator').value);
+      document.getElementById('oShift').value = targetOp ? targetOp.shift : 'DS';
+      document.getElementById('oNote').value = '';
+      renderOtherDynamicFields(pId);
       document.getElementById('otherModal').classList.add('open');
     }
 
@@ -1291,7 +1266,6 @@
       document.getElementById('confirmModal').classList.add('open');
     }
 
-    // ====== INIT & EVENTS ======
     document.addEventListener('DOMContentLoaded', () => {
       loadLocal();
       updateConnUI();
@@ -1301,21 +1275,6 @@
       window.addEventListener('online', () => { updateConnUI(); syncFromServer(true); });
       window.addEventListener('offline', updateConnUI);
 
-      // Klik salah satu dari 6 Pilar
-      document.getElementById('pillarsGrid').addEventListener('click', (e) => {
-        const card = e.target.closest('.pillar-card[data-pillar]');
-        if (!card) return;
-        state.activePillar = card.dataset.pillar;
-        renderAll();
-      });
-
-      document.getElementById('btnAddPillarEntry').addEventListener('click', () => {
-        if (state.activePillar === 'attitude') openHistoryModal(null, state.selectedOpId);
-        else openOtherModal();
-      });
-      document.getElementById('btnAddOtherRecord').addEventListener('click', openOtherModal);
-
-      // Sub-tabs Attitude
       document.querySelectorAll('.sub-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
@@ -1329,7 +1288,6 @@
         });
       });
 
-      // Filters
       ['fSearch', 'fUnit', 'fShift', 'fPunishment', 'fStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderRoster));
       document.getElementById('btnResetRoster').addEventListener('click', () => {
         ['fSearch', 'fUnit', 'fShift', 'fPunishment', 'fStatus'].forEach(id => document.getElementById(id).value = '');
@@ -1340,13 +1298,19 @@
         ['hSearch', 'hCategory', 'hShift', 'hDateFrom', 'hDateTo'].forEach(id => document.getElementById(id).value = '');
         renderHistoryTable();
       });
-      ['pSearch', 'pShiftFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderOtherPillar));
 
-      // Row select & CRUD
+      document.getElementById('oPillarSelect').addEventListener('change', (e) => {
+        const pId = e.target.value;
+        const pMeta = INDIVIDUAL_PILLARS.find(x => x.id === pId);
+        document.getElementById('otherModalTitle').textContent = `Input Data — ${pMeta ? pMeta.title : pId}`;
+        renderOtherDynamicFields(pId);
+      });
+
       document.getElementById('rosterBody').addEventListener('click', (e) => {
         const tr = e.target.closest('tr[data-op-id]');
         if (!tr) return;
         state.selectedOpId = tr.dataset.opId;
+        state.selectedOpPillar = 'attitude';
         renderRoster();
         renderPlayerPanel();
       });
@@ -1375,10 +1339,9 @@
         btn.addEventListener('click', () => document.getElementById(btn.dataset.target).classList.remove('open'));
       });
 
-      // Submit Other Pillar
       document.getElementById('otherForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const pId = state.activePillar;
+        const pId = document.getElementById('oPillarSelect').value;
         const entry = {
           id: 'PL-' + Date.now(),
           operatorId: document.getElementById('oOperator').value,
@@ -1390,13 +1353,15 @@
         };
         state.pillarData[pId] = state.pillarData[pId] || [];
         state.pillarData[pId].push(entry);
+        if (state.selectedOpId === entry.operatorId) {
+          state.selectedOpPillar = pId;
+        }
         saveLocal();
         renderAll();
         document.getElementById('otherModal').classList.remove('open');
-        showToast('✅ Data pilar tersimpan');
+        showToast('✅ Data pilar operator tersimpan');
       });
 
-      // Submit History
       document.getElementById('historyForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const editId = document.getElementById('hEditId').value;
@@ -1422,7 +1387,6 @@
         showToast('✅ Catatan perilaku tersimpan');
       });
 
-      // Submit Punishment
       document.getElementById('punishmentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const type = document.getElementById('pType').value;
@@ -1443,16 +1407,18 @@
         await sendMutation({ action: 'addPunishment', data });
       });
 
-      // Photo compress
       document.getElementById('opPhotoFile').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const comp = await compressImageFile(file, 480, 0.72);
-        state.pendingCompressedPhoto = comp;
-        document.getElementById('photoPreviewInfo').textContent = `Foto terkompres siap diupload sesuai SN.`;
+        try {
+          const comp = await compressImageFile(file, 480, 0.72);
+          state.pendingCompressedPhoto = comp;
+          document.getElementById('photoPreviewInfo').textContent = `Foto terkompres siap diupload sesuai SN.`;
+        } catch (err) {
+          showToast('Gagal memproses foto.');
+        }
       });
 
-      // Submit Operator
       document.getElementById('operatorForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const editId = document.getElementById('opEditId').value;
@@ -1489,7 +1455,6 @@
         showToast('✅ Operator tersimpan');
       });
 
-      // Bulk upload
       document.getElementById('csvFileInput').addEventListener('change', (e) => {
         const f = e.target.files[0];
         if (!f) return;
@@ -1526,7 +1491,6 @@
         await sendMutation({ action: 'bulkOperators', operators: added });
       });
 
-      // Confirm delete
       document.getElementById('btnDoDelete').addEventListener('click', async () => {
         const pd = state.pendingDelete;
         if (!pd) return;
@@ -1543,6 +1507,7 @@
         } else if (pd.kind === 'pillar' && pd.extra) {
           state.pillarData[pd.extra] = (state.pillarData[pd.extra] || []).filter(x => x.id !== pd.id);
         }
+        state.pendingDelete = null;
         saveLocal();
         renderAll();
         document.getElementById('confirmModal').classList.remove('open');
