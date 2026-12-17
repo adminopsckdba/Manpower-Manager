@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manpower-dba-v2';
+const CACHE_NAME = 'manpower-dba-v3';
 const ASSETS = [
   './',
   './index.html',
