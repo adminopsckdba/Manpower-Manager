@@ -28,130 +28,121 @@
       color: var(--text);
       min-height: 100vh;
     }
-    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1480px; margin: 0 auto; padding: 14px; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 16px 20px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px;
+      gap: 12px; padding: 14px 18px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px;
     }
-    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
-    .brand p { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .brand p { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
       border: 1px solid var(--border); background: var(--panel-2);
     }
     .badge-online { color: var(--emerald); border-color: rgba(16,185,129,0.4); }
     .badge-offline { color: var(--rose); border-color: rgba(244,63,94,0.4); }
     .badge-mtd { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    .badge-pun { color: #fda4af; border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.12); }
+
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, .btn {
+    button {
       cursor: pointer; border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-      transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      transition: 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
     }
     button:hover { border-color: var(--accent); background: #1e2d4d; }
     .btn-primary { background: var(--blue); border-color: #0ea5e9; color: #fff; }
     .btn-primary:hover { background: #0369a1; }
+    .btn-gold { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.5); color: #fcd34d; }
     .btn-danger { background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.5); color: #fda4af; }
     .btn-danger:hover { background: rgba(244,63,94,0.3); }
     .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; margin-bottom: 14px;
     }
-    .kpi-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-value { font-size: 1.7rem; font-weight: 800; margin-top: 6px; }
+    .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
 
     .filter-bar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      padding: 12px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 14px;
+      padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px;
     }
     .filter-bar input, .filter-bar select {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 10px; border-radius: 8px; font-size: 0.82rem; min-width: 140px;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; min-width: 130px;
     }
-    .filter-bar input[type="search"] { flex: 1; min-width: 180px; }
+    .filter-bar input[type="search"] { flex: 1; min-width: 170px; }
 
-    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 1024px) {
-      .layout.with-panel { grid-template-columns: 1.65fr 1fr; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 1080px) {
+      .layout.with-panel { grid-template-columns: 1.55fr 1fr; }
     }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden;
-    }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: var(--panel-2); color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4px; }
-    tbody tr { cursor: pointer; transition: 0.12s; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--panel-2); color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+    tbody tr { cursor: pointer; }
     tbody tr:hover { background: rgba(56,189,248,0.08); }
     tbody tr.selected { background: rgba(56,189,248,0.16); }
 
-    .score-pill {
-      display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.8rem;
-    }
+    .score-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; }
     .score-elite { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .score-good { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
     .score-warn { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
     .score-crit { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
-
     .cnt-zero { color: #475569; }
     .cnt-bad { color: #fbbf24; font-weight: 700; }
 
-    /* Scouting Report / Player Card */
+    /* Player Card / Bio */
     .player-panel { padding: 16px; display: none; }
     .player-panel.open { display: block; }
-    .player-header {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px;
+    .bio-top { display: flex; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+    .avatar-box {
+      width: 72px; height: 72px; border-radius: 12px; border: 2px solid var(--accent);
+      background: var(--panel-2); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.35rem; color: var(--accent); overflow: hidden; flex-shrink: 0;
     }
-    .player-score-box {
-      text-align: center; background: var(--panel-2); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 12px; min-width: 78px;
-    }
-    .player-score-box .num { font-size: 1.9rem; font-weight: 900; line-height: 1; }
-    .player-score-box .lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
-    .radar-wrap { display: flex; justify-content: center; margin: 10px 0; }
-    .hist-item {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px;
-    }
-    .hist-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 0.76rem; background: var(--panel-2); padding: 10px; border-radius: 10px; margin-bottom: 12px; }
+    .bio-grid span { color: var(--muted); }
+    .radar-wrap { display: flex; justify-content: center; margin: 6px 0; }
+    .sec-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--accent); font-weight: 700; margin: 12px 0 6px; display: flex; justify-content: space-between; align-items: center; }
+    .item-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
+    .item-meta { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
-      align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
+      align-items: center; justify-content: center; z-index: 1000; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 460px; padding: 20px;
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px;
     }
-    .modal h3 { margin: 0 0 14px; font-size: 1.05rem; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .modal h3 { margin: 0 0 12px; font-size: 1.02rem; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 3px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 10px; border-radius: 8px; font-size: 0.85rem;
+      padding: 7px 10px; border-radius: 8px; font-size: 0.82rem;
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
-      border: 1px solid var(--accent); padding: 10px 16px; border-radius: 10px;
-      font-size: 0.82rem; display: none; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff;
+      border: 1px solid var(--accent); padding: 10px 15px; border-radius: 10px;
+      font-size: 0.8rem; display: none; z-index: 2000;
     }
     .toast.show { display: block; }
     .hidden { display: none !important; }
@@ -163,16 +154,17 @@
       <div class="brand">
         <h1>⚽ Manpower Manager — Site DBA</h1>
         <p>
-          Cipta Kridatama • Performance &amp; Credit Score System
+          Cipta Kridatama • Performance, Punishment &amp; Credit Score
           <span class="badge badge-mtd">MTD (Desember 2026)</span>
           <span id="connBadge" class="badge badge-online">● Online</span>
           <span id="queueBadge" class="badge hidden" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);">⏳ 0 Pending</span>
         </p>
       </div>
       <div class="header-actions">
-        <button id="btnSync" title="Sinkronkan dengan Google Sheets">🔄 Sync</button>
-        <button id="btnSettings" title="Atur URL Google Apps Script">⚙ API</button>
-        <button id="btnAddHistory" class="btn-primary">＋ Tambah Riwayat</button>
+        <button id="btnSync">🔄 Sync</button>
+        <button id="btnAddOperator" class="btn-gold">👤 + Operator</button>
+        <button id="btnAddPunishment" class="btn-danger">⚖ + Punishment</button>
+        <button id="btnAddHistory" class="btn-primary">＋ Catatan Perilaku</button>
       </div>
     </header>
 
@@ -180,12 +172,13 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="roster">📋 Squad Roster</button>
-      <button class="tab-btn" data-tab="history">🕒 Semua Riwayat (Log MTD)</button>
+      <button class="tab-btn" data-tab="history">🕒 Riwayat Perilaku (11 Kategori)</button>
+      <button class="tab-btn" data-tab="operators">👥 Kelola Operator &amp; Bulk Upload</button>
     </div>
 
-    <!-- Filter Bar Roster -->
+    <!-- Filter Roster -->
     <div id="rosterFilterBar" class="filter-bar">
-      <input type="search" id="fSearch" placeholder="Cari Nama / SN Operator..." />
+      <input type="search" id="fSearch" placeholder="Cari Nama / SN / SIMPER..." />
       <select id="fUnit">
         <option value="">Semua Unit</option>
         <option value="OHT 777">OHT 777</option>
@@ -195,11 +188,19 @@
       </select>
       <select id="fShift">
         <option value="">Semua Shift</option>
-        <option value="DS">DS (Day Shift)</option>
-        <option value="NS">NS (Night Shift)</option>
+        <option value="DS">DS</option>
+        <option value="NS">NS</option>
+      </select>
+      <select id="fPunishment">
+        <option value="">Semua Punishment</option>
+        <option value="Coaching">Coaching (-5)</option>
+        <option value="SP Lisan">SP Lisan (-5)</option>
+        <option value="SP1">SP1 (-10)</option>
+        <option value="SP2">SP2 (-10)</option>
+        <option value="SP3">SP3 (-20)</option>
       </select>
       <select id="fStatus">
-        <option value="">Semua Status Score</option>
+        <option value="">Semua Score</option>
         <option value="elite">Elite (98-100)</option>
         <option value="good">Baik (95-97)</option>
         <option value="warn">Perhatian (90-94)</option>
@@ -208,29 +209,34 @@
       <button id="btnResetRoster">Reset</button>
     </div>
 
-    <!-- Filter Bar History -->
+    <!-- Filter History -->
     <div id="historyFilterBar" class="filter-bar hidden">
       <input type="search" id="hSearch" placeholder="Cari Nama / SN / Catatan..." />
       <select id="hCategory">
-        <option value="">Semua Kategori</option>
-        <option value="Telat">Telat</option>
-        <option value="Fatigue">Fatigue</option>
-        <option value="Medic">Medic</option>
-        <option value="Minta Spare">Minta Spare</option>
-        <option value="Tidak Change Shift">Tidak Change Shift</option>
-        <option value="Breakdown Akhir Shift">Breakdown Akhir Shift</option>
+        <option value="">Semua 11 Kategori</option>
+        <option value="Telat">Telat (-1)</option>
+        <option value="Fatigue">Fatigue (-1)</option>
+        <option value="Medic">Medic (-1)</option>
+        <option value="Minta Spare">Minta Spare (-1)</option>
+        <option value="Tidak Change Shift">Tidak Change Shift (-1)</option>
+        <option value="Breakdown Akhir Shift">Breakdown Akhir Shift (-1)</option>
+        <option value="Pulang Lebih Awal">Pulang Lebih Awal (-1)</option>
+        <option value="Menolak Shadow">Menolak Shadow (-1)</option>
+        <option value="Tidak Mengikuti P5M / Safety Talk">Tidak Mengikuti P5M / Safety Talk (-1)</option>
+        <option value="Tidak Memakai APD Saat Jam Kerja">Tidak Memakai APD Saat Jam Kerja (-1)</option>
+        <option value="Merokok di Tempat Terlarang">Merokok di Tempat Terlarang (-1)</option>
       </select>
       <select id="hShift">
         <option value="">Semua Shift</option>
         <option value="DS">DS</option>
         <option value="NS">NS</option>
       </select>
-      <input type="date" id="hDateFrom" title="Dari tanggal" />
-      <input type="date" id="hDateTo" title="Sampai tanggal" />
+      <input type="date" id="hDateFrom" />
+      <input type="date" id="hDateTo" />
       <button id="btnResetHistory">Reset</button>
     </div>
 
-    <!-- View: Squad Roster + Player Card -->
+    <!-- View 1: Roster + Player Card -->
     <div id="viewRoster" class="layout">
       <div class="card table-wrap">
         <table>
@@ -239,30 +245,24 @@
               <th>Operator</th>
               <th>Unit</th>
               <th>Shift</th>
-              <th>Telat</th>
-              <th>Fatigue</th>
-              <th>Medic</th>
-              <th>Spare</th>
-              <th>Chg Shift</th>
-              <th>BD Akhir</th>
+              <th>Punishment Terakhir</th>
+              <th>Total Insiden</th>
               <th>Credit Score</th>
             </tr>
           </thead>
           <tbody id="rosterBody"></tbody>
         </table>
       </div>
-
       <div id="playerPanel" class="card player-panel"></div>
     </div>
 
-    <!-- View: All History -->
+    <!-- View 2: History Table -->
     <div id="viewHistory" class="card table-wrap hidden">
       <table>
         <thead>
           <tr>
             <th>Tanggal</th>
             <th>Operator</th>
-            <th>Unit</th>
             <th>Shift</th>
             <th>Kategori</th>
             <th>Catatan</th>
@@ -272,80 +272,199 @@
         <tbody id="historyBody"></tbody>
       </table>
     </div>
+
+    <!-- View 3: Operators & Bulk Upload -->
+    <div id="viewOperators" class="hidden">
+      <div class="card" style="padding:14px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong>📥 Bulk Upload Operator (CSV / Format Baris)</strong>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" style="font-size:0.78rem;" />
+        </div>
+        <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;">
+          Format per baris: <code>SN, Nama, Jabatan, Unit, Shift, Masa Kerja, SIMPER/Keahlian</code><br/>
+          Contoh: <code>100499, Ahmad Fauzi, Operator, OHT 777, DS, 3 Tahun, SIMPER OHT 777</code>
+        </div>
+        <textarea id="bulkText" rows="3" placeholder="Tempel baris CSV di sini atau pilih file .csv..."></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button id="btnProcessBulk" class="btn-primary btn-sm">⬆ Proses Bulk Upload</button>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SN</th>
+              <th>Nama</th>
+              <th>Jabatan</th>
+              <th>Unit</th>
+              <th>Shift</th>
+              <th>Masa Kerja</th>
+              <th>SIMPER / Keahlian</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="operatorsBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
-  <!-- Modal Tambah / Edit Riwayat -->
-  <div id="formModal" class="modal-backdrop">
+  <!-- Modal Tambah / Edit Riwayat Perilaku -->
+  <div id="historyModal" class="modal-backdrop">
     <div class="modal">
-      <h3 id="formModalTitle">Tambah Riwayat Perilaku</h3>
+      <h3 id="historyModalTitle">Tambah Catatan Perilaku</h3>
       <form id="historyForm">
-        <input type="hidden" id="editId" />
+        <input type="hidden" id="hEditId" />
         <div class="form-group">
           <label>Operator *</label>
-          <select id="mOperator" required></select>
+          <select id="hOperator" required></select>
         </div>
         <div class="form-group">
-          <label>Kategori Perilaku *</label>
-          <select id="mCategory" required>
+          <label>Kategori Perilaku (-1 Credit Score) *</label>
+          <select id="hCategorySelect" required>
             <option value="Telat">Telat</option>
             <option value="Fatigue">Fatigue</option>
             <option value="Medic">Medic</option>
             <option value="Minta Spare">Minta Spare</option>
             <option value="Tidak Change Shift">Tidak Change Shift</option>
             <option value="Breakdown Akhir Shift">Breakdown Akhir Shift</option>
+            <option value="Pulang Lebih Awal">Pulang Lebih Awal</option>
+            <option value="Menolak Shadow">Menolak Shadow</option>
+            <option value="Tidak Mengikuti P5M / Safety Talk">Tidak Mengikuti P5M / Safety Talk</option>
+            <option value="Tidak Memakai APD Saat Jam Kerja">Tidak Memakai APD Saat Jam Kerja</option>
+            <option value="Merokok di Tempat Terlarang">Merokok di Tempat Terlarang</option>
           </select>
         </div>
         <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
             <label>Tanggal *</label>
-            <input type="date" id="mDate" required />
+            <input type="date" id="hDateInput" required />
           </div>
           <div>
             <label>Shift *</label>
-            <select id="mShift" required>
+            <select id="hShiftInput" required>
               <option value="DS">DS</option>
               <option value="NS">NS</option>
             </select>
           </div>
         </div>
         <div class="form-group">
-          <label>Catatan / Keterangan</label>
-          <textarea id="mNote" rows="2" placeholder="Detail kejadian..."></textarea>
+          <label>Catatan</label>
+          <textarea id="hNoteInput" rows="2"></textarea>
         </div>
         <div class="modal-actions">
-          <button type="button" id="btnCancelForm">Batal</button>
+          <button type="button" class="close-modal" data-target="historyModal">Batal</button>
           <button type="submit" class="btn-primary">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Hapus -->
-  <div id="deleteModal" class="modal-backdrop">
+  <!-- Modal Tambah Punishment -->
+  <div id="punishmentModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Konfirmasi Hapus Riwayat</h3>
-      <p id="deleteSummary" style="font-size:0.86rem;color:var(--muted);line-height:1.5;"></p>
-      <div class="modal-actions">
-        <button type="button" id="btnCancelDelete">Batal</button>
-        <button type="button" id="btnConfirmDelete" class="btn-danger">Hapus</button>
-      </div>
+      <h3>⚖ Rekaman Punishment</h3>
+      <form id="punishmentForm">
+        <div class="form-group">
+          <label>Operator *</label>
+          <select id="pOperator" required></select>
+        </div>
+        <div class="form-group">
+          <label>Jenis Punishment *</label>
+          <select id="pType" required>
+            <option value="Coaching">Coaching (-5 Poin)</option>
+            <option value="SP Lisan">SP Lisan (-5 Poin)</option>
+            <option value="SP1">SP1 (-10 Poin)</option>
+            <option value="SP2">SP2 (-10 Poin)</option>
+            <option value="SP3">SP3 (-20 Poin)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tanggal *</label>
+          <input type="date" id="pDate" required />
+        </div>
+        <div class="form-group">
+          <label>Keterangan / Dasar Punishment</label>
+          <textarea id="pNote" rows="2"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="close-modal" data-target="punishmentModal">Batal</button>
+          <button type="submit" class="btn-danger">Simpan Punishment</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Modal Pengaturan URL Apps Script -->
-  <div id="settingsModal" class="modal-backdrop">
+  <!-- Modal Tambah / Edit Operator + Upload Foto Terkompresi -->
+  <div id="operatorModal" class="modal-backdrop">
     <div class="modal">
-      <h3>⚙ Pengaturan Database Google Apps Script</h3>
-      <div class="form-group">
-        <label>Web App URL Apps Script</label>
-        <input type="url" id="sGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <div style="font-size:0.75rem;color:var(--muted);line-height:1.45;margin-bottom:10px;">
-        Saat disimpan &amp; disinkronkan, data tersimpan di Google Sheets &amp; di-cache lokal agar tetap berjalan <b>offline</b>.
-      </div>
+      <h3 id="opModalTitle">Tambah Operator</h3>
+      <form id="operatorForm">
+        <input type="hidden" id="opEditId" />
+        <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label>SN (Nama File Foto di Drive) *</label>
+            <input type="text" id="opSn" required placeholder="cth: 100421" />
+          </div>
+          <div>
+            <label>Nama Lengkap *</label>
+            <input type="text" id="opName" required />
+          </div>
+        </div>
+        <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label>Jabatan *</label>
+            <input type="text" id="opRole" required placeholder="cth: Senior Operator" />
+          </div>
+          <div>
+            <label>Masa Kerja *</label>
+            <input type="text" id="opTenure" required placeholder="cth: 4 Tahun" />
+          </div>
+        </div>
+        <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label>Unit *</label>
+            <select id="opUnit">
+              <option value="OHT 777">OHT 777</option>
+              <option value="A2B/Excavator">A2B/Excavator</option>
+              <option value="DT">DT</option>
+              <option value="Dozer">Dozer</option>
+            </select>
+          </div>
+          <div>
+            <label>Shift *</label>
+            <select id="opShift">
+              <option value="DS">DS</option>
+              <option value="NS">NS</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Keahlian / SIMPER yang Berlaku *</label>
+          <input type="text" id="opSimper" required placeholder="cth: SIMPER OHT 777 & Dozer (Exp 12/2027)" />
+        </div>
+        <div class="form-group">
+          <label>Upload Foto Operator (Otomatis Dikompres &amp; Disimpan sesuai SN)</label>
+          <input type="file" id="opPhotoFile" accept="image/*" />
+          <div id="photoPreviewInfo" style="font-size:0.72rem;color:var(--muted);margin-top:4px;"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="close-modal" data-target="operatorModal">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Operator</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Konfirmasi Hapus</h3>
+      <p id="confirmText" style="font-size:0.84rem;color:var(--muted);line-height:1.5;"></p>
       <div class="modal-actions">
-        <button type="button" id="btnCancelSettings">Tutup</button>
-        <button type="button" id="btnSaveSettings" class="btn-primary">Simpan &amp; Sync</button>
+        <button type="button" class="close-modal" data-target="confirmModal">Batal</button>
+        <button type="button" id="btnDoDelete" class="btn-danger">Ya, Hapus</button>
       </div>
     </div>
   </div>
@@ -353,83 +472,118 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ====== KONFIGURASI ======
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdn6Ujj2DmVLpO8hTVrWXZdRwxZynqeiwZZ_A1NTD6c9SMxRre7zagOL3bkVnGQbHIlw/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwdn6Ujj2DmVLpO8hTVrWXZdRwxZynqeiwZZ_A1NTD6c9SMxRre7zagOL3bkVnGQbHIlw/exec';
+
     const CATEGORIES = [
-      'Telat', 'Fatigue', 'Medic',
-      'Minta Spare', 'Tidak Change Shift', 'Breakdown Akhir Shift'
+      'Telat',
+      'Fatigue',
+      'Medic',
+      'Minta Spare',
+      'Tidak Change Shift',
+      'Breakdown Akhir Shift',
+      'Pulang Lebih Awal',
+      'Menolak Shadow',
+      'Tidak Mengikuti P5M / Safety Talk',
+      'Tidak Memakai APD Saat Jam Kerja',
+      'Merokok di Tempat Terlarang'
     ];
-    const STORAGE_KEY = 'manpower_dba_state_v1';
-    const QUEUE_KEY = 'manpower_dba_queue_v1';
-    const URL_KEY = 'manpower_dba_gas_url';
+
+    const PUNISHMENT_POINTS = {
+      'Coaching': 5,
+      'SP Lisan': 5,
+      'SP1': 10,
+      'SP2': 10,
+      'SP3': 20
+    };
+
+    const STORAGE_KEY = 'manpower_dba_v2_state';
+    const QUEUE_KEY = 'manpower_dba_v2_queue';
+    const PHOTO_CACHE_KEY = 'manpower_dba_v2_photos';
 
     const SEED_OPERATORS = [
-      { id: 'OP-01', sn: '100421', name: 'Budi Santoso', unit: 'OHT 777', shift: 'DS', tenure: '5 Tahun', role: 'Senior Operator' },
-      { id: 'OP-02', sn: '100422', name: 'Agus Pratama', unit: 'A2B/Excavator', shift: 'DS', tenure: '4 Tahun', role: 'Main Operator' },
-      { id: 'OP-03', sn: '100423', name: 'Rizky Hidayat', unit: 'DT', shift: 'NS', tenure: '3 Tahun', role: 'Operator' },
-      { id: 'OP-04', sn: '100424', name: 'Dedi Kurniawan', unit: 'Dozer', shift: 'DS', tenure: '6 Tahun', role: 'Senior Operator' },
-      { id: 'OP-05', sn: '100425', name: 'Hendra Wijaya', unit: 'OHT 777', shift: 'NS', tenure: '2 Tahun', role: 'Operator' },
-      { id: 'OP-06', sn: '100426', name: 'Eko Saputra', unit: 'A2B/Excavator', shift: 'DS', tenure: '7 Tahun', role: 'Lead Operator' },
-      { id: 'OP-07', sn: '100427', name: 'Fajar Nugroho', unit: 'DT', shift: 'DS', tenure: '1 Tahun', role: 'Junior Operator' },
-      { id: 'OP-08', sn: '100428', name: 'Yusuf Maulana', unit: 'Dozer', shift: 'NS', tenure: '4 Tahun', role: 'Main Operator' },
-      { id: 'OP-09', sn: '100429', name: 'Andi Setiawan', unit: 'OHT 777', shift: 'DS', tenure: '3 Tahun', role: 'Operator' },
-      { id: 'OP-10', sn: '100430', name: 'Wahyu Ramadhan', unit: 'DT', shift: 'NS', tenure: '2 Tahun', role: 'Operator' },
-      { id: 'OP-11', sn: '100431', name: 'Surya Permana', unit: 'A2B/Excavator', shift: 'NS', tenure: '5 Tahun', role: 'Senior Operator' },
-      { id: 'OP-12', sn: '100432', name: 'Joko Susilo', unit: 'Dozer', shift: 'DS', tenure: '3 Tahun', role: 'Operator' }
+      { id: 'OP-01', sn: '100421', name: 'Budi Santoso', role: 'Senior Operator', unit: 'OHT 777', shift: 'DS', tenure: '5 Tahun', simper: 'SIMPER OHT 777 (Aktif)' },
+      { id: 'OP-02', sn: '100422', name: 'Agus Pratama', role: 'Main Operator', unit: 'A2B/Excavator', shift: 'DS', tenure: '4 Tahun', simper: 'SIMPER Excavator PC200 (Aktif)' },
+      { id: 'OP-03', sn: '100423', name: 'Rizky Hidayat', role: 'Operator', unit: 'DT', shift: 'NS', tenure: '3 Tahun', simper: 'SIMPER Dump Truck (Aktif)' },
+      { id: 'OP-04', sn: '100424', name: 'Dedi Kurniawan', role: 'Senior Operator', unit: 'Dozer', shift: 'DS', tenure: '6 Tahun', simper: 'SIMPER Dozer D85ESS (Aktif)' },
+      { id: 'OP-05', sn: '100425', name: 'Hendra Wijaya', role: 'Operator', unit: 'OHT 777', shift: 'NS', tenure: '2 Tahun', simper: 'SIMPER OHT 777 (Aktif)' },
+      { id: 'OP-06', sn: '100426', name: 'Eko Saputra', role: 'Lead Operator', unit: 'A2B/Excavator', shift: 'DS', tenure: '7 Tahun', simper: 'SIMPER Excavator & Loader (Aktif)' }
     ];
+
     const SEED_HISTORY = [
       { id: 'HIS-1001', operatorId: 'OP-01', category: 'Telat', date: '2026-12-03', shift: 'DS', note: 'Terlambat apel pagi 15 menit' },
       { id: 'HIS-1002', operatorId: 'OP-03', category: 'Fatigue', date: '2026-12-05', shift: 'NS', note: 'Microsleep terdeteksi jam 03:10' },
-      { id: 'HIS-1003', operatorId: 'OP-03', category: 'Medic', date: '2026-12-08', shift: 'NS', note: 'Kunjungan medic pusing ringan' },
-      { id: 'HIS-1004', operatorId: 'OP-05', category: 'Minta Spare', date: '2026-12-10', shift: 'NS', note: 'Minta pergantian unit saat loading' },
-      { id: 'HIS-1005', operatorId: 'OP-07', category: 'Tidak Change Shift', date: '2026-12-11', shift: 'DS', note: 'Tidak mengikuti briefing change shift' },
-      { id: 'HIS-1006', operatorId: 'OP-07', category: 'Breakdown Akhir Shift', date: '2026-12-12', shift: 'DS', note: 'Parkir unit sebelum jam selesai shift' },
-      { id: 'HIS-1007', operatorId: 'OP-10', category: 'Telat', date: '2026-12-14', shift: 'NS', note: 'Terlambat naik bus site' }
+      { id: 'HIS-1003', operatorId: 'OP-03', category: 'Tidak Mengikuti P5M / Safety Talk', date: '2026-12-09', shift: 'NS', note: 'Absen safety talk awal shift' }
+    ];
+
+    const SEED_PUNISHMENTS = [
+      { id: 'PUN-101', operatorId: 'OP-03', type: 'Coaching', points: 5, date: '2026-12-06', note: 'Coaching fatigue & safety talk' }
     ];
 
     let state = {
       operators: [],
       history: [],
+      punishments: [],
+      photoMap: {},
       selectedOpId: null,
-      playerCatFilter: '',
-      activeTab: 'roster',
-      pendingDeleteId: null
+      pendingDelete: null,
+      pendingCompressedPhoto: null
     };
 
-    // ====== UTILITIES ======
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({
       '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
     }[m]));
-    const getGasUrl = () => (localStorage.getItem(URL_KEY) || DEFAULT_GAS_URL || '').trim();
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 2800);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function getPhotoCache() {
+      try { return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function setPhotoCache(sn, dataUrl) {
+      const c = getPhotoCache();
+      c[String(sn)] = dataUrl;
+      localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(c));
+    }
+
+    function resolveOperatorPhoto(op) {
+      const cache = getPhotoCache();
+      if (cache[op.sn]) return cache[op.sn];
+      if (state.photoMap && state.photoMap[op.sn]) return state.photoMap[op.sn];
+      return '';
     }
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state.operators = Array.isArray(parsed.operators) && parsed.operators.length ? parsed.operators : SEED_OPERATORS;
-          state.history = Array.isArray(parsed.history) ? parsed.history : SEED_HISTORY;
+          state.operators = Array.isArray(raw.operators) && raw.operators.length ? raw.operators : SEED_OPERATORS.slice();
+          state.history = Array.isArray(raw.history) ? raw.history : SEED_HISTORY.slice();
+          state.punishments = Array.isArray(raw.punishments) ? raw.punishments : SEED_PUNISHMENTS.slice();
+          state.photoMap = raw.photoMap || {};
           return;
         }
       } catch (e) {}
       state.operators = SEED_OPERATORS.slice();
       state.history = SEED_HISTORY.slice();
+      state.punishments = SEED_PUNISHMENTS.slice();
+      state.photoMap = {};
     }
+
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         operators: state.operators,
-        history: state.history
+        history: state.history,
+        punishments: state.punishments,
+        photoMap: state.photoMap
       }));
     }
+
     function getQueue() {
       try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
     }
@@ -458,10 +612,40 @@
       }
     }
 
-    // ====== SYNC DENGAN GOOGLE APPS SCRIPT ======
+    // ====== KOMPRESI FOTO VIA CANVAS ======
+    function compressImageFile(file, maxSize = 480, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height >= width && height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, mimeType: 'image/jpeg' });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ====== GAS API ======
     async function postToGas(payload) {
-      const url = getGasUrl();
-      const res = await fetch(url, {
+      const res = await fetch(GAS_URL, {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -472,8 +656,7 @@
     }
 
     async function flushQueue() {
-      const url = getGasUrl();
-      if (!url || !navigator.onLine) return;
+      if (!navigator.onLine) return;
       const q = getQueue();
       if (!q.length) return;
       const remaining = [];
@@ -481,7 +664,7 @@
         try {
           const data = await postToGas(item);
           if (!data.ok) remaining.push(item);
-        } catch (err) {
+        } catch (e) {
           remaining.push(item);
         }
       }
@@ -489,42 +672,37 @@
     }
 
     async function syncFromServer(silent = false) {
-      const url = getGasUrl();
-      if (!url) {
-        if (!silent) showToast('Atur URL Apps Script dulu di tombol ⚙ API.');
-        return;
-      }
       if (!navigator.onLine) {
-        if (!silent) showToast('Sedang offline — menggunakan data cache lokal.');
+        if (!silent) showToast('Mode Offline — data lokal aktif.');
         return;
       }
       try {
         await flushQueue();
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}action=getAll&_t=${Date.now()}`, {
+        const res = await fetch(`${GAS_URL}?action=getAll&_t=${Date.now()}`, {
           cache: 'no-store',
           redirect: 'follow'
         });
         const text = await res.text();
         const data = JSON.parse(text);
         if (data.ok) {
-          state.operators = Array.isArray(data.operators) ? data.operators : state.operators;
-          state.history = Array.isArray(data.history) ? data.history : state.history;
+          if (Array.isArray(data.operators) && data.operators.length) state.operators = data.operators;
+          if (Array.isArray(data.history)) state.history = data.history;
+          if (Array.isArray(data.punishments)) state.punishments = data.punishments;
+          if (data.photoMap) state.photoMap = data.photoMap;
           saveLocal();
           renderAll();
-          if (!silent) showToast('✅ Tersinkron dengan Google Sheets!');
-        } else {
-          if (!silent) showToast('Gagal sync: ' + (data.error || 'unknown'));
+          if (!silent) showToast('✅ Tersinkron dengan Google Sheets & Drive!');
+        } else if (!silent) {
+          showToast('Gagal sync: ' + (data.error || 'error'));
         }
       } catch (e) {
-        if (!silent) showToast('Gagal terhubung ke Apps Script. Cek URL & akses "Anyone".');
+        if (!silent) showToast('Gagal terhubung ke Apps Script.');
       }
     }
 
     async function sendMutation(payload) {
-      const url = getGasUrl();
-      if (!url || !navigator.onLine) {
-        if (url) enqueue(payload);
+      if (!navigator.onLine) {
+        enqueue(payload);
         return;
       }
       try {
@@ -535,7 +713,7 @@
       }
     }
 
-    // ====== KALKULASI SCORE ======
+    // ====== KALKULASI SCORE & PUNISHMENT ======
     function getOpStats(opId) {
       const counts = {};
       CATEGORIES.forEach(c => counts[c] = 0);
@@ -543,28 +721,37 @@
       records.forEach(r => {
         if (counts[r.category] !== undefined) counts[r.category]++;
       });
-      const total = records.length;
-      const score = Math.max(0, 100 - total);
+
+      const punList = state.punishments
+        .filter(p => p.operatorId === opId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const punDeduction = punList.reduce((sum, p) => sum + (PUNISHMENT_POINTS[p.type] || Number(p.points) || 0), 0);
+      const latestPunishment = punList.length ? punList[0] : null;
+      const totalIncidents = records.length;
+      const score = Math.max(0, 100 - totalIncidents - punDeduction);
+
       let status = 'elite', label = 'Elite';
       if (score < 90) { status = 'crit'; label = 'Kritis'; }
       else if (score < 95) { status = 'warn'; label = 'Perhatian'; }
       else if (score < 98) { status = 'good'; label = 'Baik'; }
-      return { counts, total, score, status, label, records };
+
+      return { counts, totalIncidents, punList, punDeduction, latestPunishment, score, status, label, records };
     }
 
     // ====== RENDER ======
     function renderKPIs() {
       const totalOp = state.operators.length;
-      const statsList = state.operators.map(o => getOpStats(o.id));
-      const avg = totalOp ? (statsList.reduce((a, b) => a + b.score, 0) / totalOp).toFixed(1) : '0.0';
-      const totalInc = state.history.length;
-      const critCount = statsList.filter(s => s.score < 90).length;
+      const stats = state.operators.map(o => getOpStats(o.id));
+      const avg = totalOp ? (stats.reduce((a, b) => a + b.score, 0) / totalOp).toFixed(1) : '0.0';
+      const crit = stats.filter(s => s.score < 90).length;
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="kpi-card"><div class="kpi-label">Total Operator</div><div class="kpi-value">${totalOp}</div></div>
         <div class="kpi-card"><div class="kpi-label">Rata-rata Credit Score</div><div class="kpi-value" style="color:var(--emerald)">${avg}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Total Catatan MTD</div><div class="kpi-value" style="color:var(--gold)">${totalInc}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Operator Kritis (&lt;90)</div><div class="kpi-value" style="color:var(--rose)">${critCount}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Catatan MTD</div><div class="kpi-value" style="color:var(--gold)">${state.history.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rekaman Punishment</div><div class="kpi-value" style="color:var(--rose)">${state.punishments.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Operator Kritis (&lt;90)</div><div class="kpi-value" style="color:var(--rose)">${crit}</div></div>
       `;
     }
 
@@ -572,14 +759,20 @@
       const q = document.getElementById('fSearch').value.trim().toLowerCase();
       const unit = document.getElementById('fUnit').value;
       const shift = document.getElementById('fShift').value;
+      const punFilter = document.getElementById('fPunishment').value;
       const status = document.getElementById('fStatus').value;
 
       const rows = state.operators
         .map(op => ({ op, st: getOpStats(op.id) }))
         .filter(({ op, st }) => {
-          if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q))) return false;
+          if (q && !(
+            op.name.toLowerCase().includes(q) ||
+            op.sn.toLowerCase().includes(q) ||
+            (op.simper || '').toLowerCase().includes(q)
+          )) return false;
           if (unit && op.unit !== unit) return false;
           if (shift && op.shift !== shift) return false;
+          if (punFilter && (!st.latestPunishment || st.latestPunishment.type !== punFilter)) return false;
           if (status && st.status !== status) return false;
           return true;
         })
@@ -587,19 +780,25 @@
 
       const tbody = document.getElementById('rosterBody');
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada operator sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Tidak ada operator sesuai filter.</td></tr>';
         return;
       }
 
       tbody.innerHTML = rows.map(({ op, st }) => {
-        const cls = op.id === state.selectedOpId ? 'selected' : '';
-        const cntCell = c => `<td class="${st.counts[c] ? 'cnt-bad' : 'cnt-zero'}">${st.counts[c]}</td>`;
+        const sel = op.id === state.selectedOpId ? 'selected' : '';
+        const punBadge = st.latestPunishment
+          ? `<span class="badge badge-pun">${esc(st.latestPunishment.type)} (-${PUNISHMENT_POINTS[st.latestPunishment.type] || st.latestPunishment.points})</span>`
+          : `<span class="cnt-zero">Tidak Ada</span>`;
         return `
-          <tr class="${cls}" data-op-id="${esc(op.id)}">
-            <td><strong>${esc(op.name)}</strong><div style="font-size:0.7rem;color:var(--muted)">SN: ${esc(op.sn)} • ${esc(op.role)}</div></td>
+          <tr class="${sel}" data-op-id="${esc(op.id)}">
+            <td>
+              <strong>${esc(op.name)}</strong>
+              <div style="font-size:0.7rem;color:var(--muted)">SN: ${esc(op.sn)} • ${esc(op.role)}</div>
+            </td>
             <td>${esc(op.unit)}</td>
             <td><span class="badge">${esc(op.shift)}</span></td>
-            ${CATEGORIES.map(cntCell).join('')}
+            <td>${punBadge}</td>
+            <td class="${st.totalIncidents ? 'cnt-bad' : 'cnt-zero'}">${st.totalIncidents}</td>
             <td><span class="score-pill score-${st.status}">${st.score}</span></td>
           </tr>
         `;
@@ -607,10 +806,9 @@
     }
 
     function buildRadarSVG(counts) {
-      const cx = 130, cy = 120, r = 82, n = CATEGORIES.length;
-      const labels = ['Telat', 'Fatigue', 'Medic', 'Spare', 'Chg Shift', 'BD Akhir'];
+      const cx = 130, cy = 115, r = 74, n = CATEGORIES.length;
       const pts = [];
-      let grid = '', axes = '', lbls = '';
+      let grid = '', axes = '';
 
       [0.25, 0.5, 0.75, 1].forEach(lvl => {
         const gPts = [];
@@ -623,22 +821,15 @@
 
       for (let i = 0; i < n; i++) {
         const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
-        const x2 = cx + r * Math.cos(ang);
-        const y2 = cy + r * Math.sin(ang);
-        axes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#243351" stroke-width="1"/>`;
-        const lx = cx + (r + 22) * Math.cos(ang);
-        const ly = cy + (r + 16) * Math.sin(ang) + 4;
-        lbls += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="middle">${labels[i]}</text>`;
-
-        const val = Math.max(0.15, 1 - (counts[CATEGORIES[i]] || 0) * 0.2);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${(cx + r * Math.cos(ang)).toFixed(1)}" y2="${(cy + r * Math.sin(ang)).toFixed(1)}" stroke="#243351" stroke-width="1"/>`;
+        const val = Math.max(0.15, 1 - (counts[CATEGORIES[i]] || 0) * 0.25);
         pts.push(`${(cx + r * val * Math.cos(ang)).toFixed(1)},${(cy + r * val * Math.sin(ang)).toFixed(1)}`);
       }
 
       return `
-        <svg width="260" height="240" viewBox="0 0 260 240">
+        <svg width="260" height="230" viewBox="0 0 260 230">
           ${grid}${axes}
           <polygon points="${pts.join(' ')}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
-          ${lbls}
         </svg>`;
     }
 
@@ -661,52 +852,82 @@
       layout.classList.add('with-panel');
       panel.classList.add('open');
 
-      const filteredHist = st.records
-        .filter(r => !state.playerCatFilter || r.category === state.playerCatFilter)
-        .sort((a, b) => b.date.localeCompare(a.date));
+      const photoUrl = resolveOperatorPhoto(op);
+      const initials = op.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      const avatarHtml = photoUrl
+        ? `<img src="${esc(photoUrl)}" alt="${esc(op.name)}" onerror="this.remove()" />`
+        : initials;
 
-      const catOpts = ['<option value="">Semua Kategori</option>']
-        .concat(CATEGORIES.map(c => `<option value="${esc(c)}" ${state.playerCatFilter === c ? 'selected' : ''}>${esc(c)}</option>`))
-        .join('');
-
-      const histHtml = filteredHist.length ? filteredHist.map(r => `
-        <div class="hist-item">
-          <div>
-            <div style="font-weight:700;font-size:0.82rem;">${esc(r.category)}</div>
-            <div class="hist-meta">${esc(r.date)} • Shift ${esc(r.shift)} ${r.note ? '• ' + esc(r.note) : ''}</div>
+      const punHtml = st.punList.length ? st.punList.map(p => {
+        const pts = PUNISHMENT_POINTS[p.type] || Number(p.points) || 0;
+        return `
+          <div class="item-box">
+            <div>
+              <strong style="color:#fda4af;">${esc(p.type)} (-${pts} Poin)</strong>
+              <div class="item-meta">${esc(p.date)} ${p.note ? '• ' + esc(p.note) : ''}</div>
+            </div>
+            <button class="btn-sm btn-danger" data-del-pun="${esc(p.id)}">Hapus</button>
           </div>
-          <div style="display:flex;gap:4px;align-items:flex-start;">
-            <button class="btn-sm" data-edit-id="${esc(r.id)}">Edit</button>
-            <button class="btn-sm btn-danger" data-del-id="${esc(r.id)}">Hapus</button>
+        `;
+      }).join('') : '<div class="item-meta">Belum ada rekaman punishment.</div>';
+
+      const histHtml = st.records.length ? st.records.slice().sort((a, b) => b.date.localeCompare(a.date)).map(r => `
+        <div class="item-box">
+          <div>
+            <strong>${esc(r.category)} (-1)</strong>
+            <div class="item-meta">${esc(r.date)} • Shift ${esc(r.shift)} ${r.note ? '• ' + esc(r.note) : ''}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn-sm" data-edit-hist="${esc(r.id)}">Edit</button>
+            <button class="btn-sm btn-danger" data-del-hist="${esc(r.id)}">Hapus</button>
           </div>
         </div>
-      `).join('') : '<div style="font-size:0.8rem;color:var(--muted);text-align:center;padding:12px;">Belum ada catatan perilaku.</div>';
+      `).join('') : '<div class="item-meta">Belum ada catatan perilaku MTD.</div>';
 
       panel.innerHTML = `
-        <div class="player-header">
-          <div>
-            <div style="font-size:0.7rem;color:var(--accent);text-transform:uppercase;font-weight:700;">Scouting Report</div>
-            <h2 style="margin:2px 0;font-size:1.15rem;">${esc(op.name)}</h2>
-            <div style="font-size:0.78rem;color:var(--muted);">SN: ${esc(op.sn)} • ${esc(op.unit)} • Shift ${esc(op.shift)} • ${esc(op.tenure)}</div>
+        <div class="bio-top">
+          <div class="avatar-box">${avatarHtml}</div>
+          <div style="flex:1;">
+            <div style="font-size:0.68rem;color:var(--accent);font-weight:700;text-transform:uppercase;">Biodata &amp; Scouting Report</div>
+            <h2 style="margin:2px 0;font-size:1.1rem;">${esc(op.name)}</h2>
+            <div style="font-size:0.75rem;color:var(--muted);">SN: <b>${esc(op.sn)}</b> • ${esc(op.role)}</div>
+            <div style="margin-top:6px;">
+              ${st.latestPunishment
+                ? `<span class="badge badge-pun">Punishment Terakhir: ${esc(st.latestPunishment.type)} (${esc(st.latestPunishment.date)})</span>`
+                : `<span class="badge badge-online">Punishment Terakhir: Nihil</span>`}
+            </div>
           </div>
-          <div class="player-score-box">
-            <div class="num" style="color:${st.score < 90 ? 'var(--rose)' : st.score < 95 ? 'var(--gold)' : 'var(--emerald)'}">${st.score}</div>
-            <div class="lbl">${st.label}</div>
+          <div style="text-align:center;background:var(--panel-2);padding:8px 12px;border-radius:10px;border:1px solid var(--border);">
+            <div style="font-size:1.75rem;font-weight:900;line-height:1;color:${st.score < 90 ? 'var(--rose)' : st.score < 95 ? 'var(--gold)' : 'var(--emerald)'}">${st.score}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">${st.label}</div>
           </div>
         </div>
+
+        <div class="bio-grid">
+          <div><span>Jabatan:</span> <b>${esc(op.role)}</b></div>
+          <div><span>Masa Kerja:</span> <b>${esc(op.tenure)}</b></div>
+          <div><span>Unit / Shift:</span> <b>${esc(op.unit)} (${esc(op.shift)})</b></div>
+          <div><span>Potongan Pun.:</span> <b>-${st.punDeduction} Poin</b></div>
+          <div style="grid-column:1/-1;"><span>SIMPER / Keahlian:</span> <b>${esc(op.simper || '-')}</b></div>
+        </div>
+
         <div class="radar-wrap">${buildRadarSVG(st.counts)}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;">
-          <select id="playerCatSelect" style="background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:8px;font-size:0.78rem;">${catOpts}</select>
-          <button class="btn-primary btn-sm" id="btnAddForOp">＋ Catatan</button>
+
+        <div class="sec-title">
+          <span>⚖ Rekaman Punishment</span>
+          <button class="btn-sm btn-danger" id="btnPanelAddPun">+ Punishment</button>
         </div>
-        <div>${histHtml}</div>
+        ${punHtml}
+
+        <div class="sec-title">
+          <span>🕒 Catatan Perilaku MTD</span>
+          <button class="btn-sm btn-primary" id="btnPanelAddHist">+ Catatan</button>
+        </div>
+        ${histHtml}
       `;
 
-      document.getElementById('playerCatSelect').addEventListener('change', (e) => {
-        state.playerCatFilter = e.target.value;
-        renderPlayerPanel();
-      });
-      document.getElementById('btnAddForOp').addEventListener('click', () => openFormModal(null, op.id));
+      document.getElementById('btnPanelAddPun').addEventListener('click', () => openPunishmentModal(op.id));
+      document.getElementById('btnPanelAddHist').addEventListener('click', () => openHistoryModal(null, op.id));
     }
 
     function renderHistoryTable() {
@@ -715,42 +936,58 @@
       const shift = document.getElementById('hShift').value;
       const dFrom = document.getElementById('hDateFrom').value;
       const dTo = document.getElementById('hDateTo').value;
-
       const opMap = Object.fromEntries(state.operators.map(o => [o.id, o]));
-      const list = state.history
-        .filter(r => {
-          const op = opMap[r.operatorId] || { name: '', sn: '' };
-          if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q) || (r.note || '').toLowerCase().includes(q))) return false;
-          if (cat && r.category !== cat) return false;
-          if (shift && r.shift !== shift) return false;
-          if (dFrom && r.date < dFrom) return false;
-          if (dTo && r.date > dTo) return false;
-          return true;
-        })
-        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const list = state.history.filter(r => {
+        const op = opMap[r.operatorId] || { name: '', sn: '' };
+        if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q) || (r.note || '').toLowerCase().includes(q))) return false;
+        if (cat && r.category !== cat) return false;
+        if (shift && r.shift !== shift) return false;
+        if (dFrom && r.date < dFrom) return false;
+        if (dTo && r.date > dTo) return false;
+        return true;
+      }).sort((a, b) => b.date.localeCompare(a.date));
 
       const tbody = document.getElementById('historyBody');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada riwayat sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Tidak ada data riwayat.</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(r => {
-        const op = opMap[r.operatorId] || { name: 'Unknown', sn: '-', unit: '-' };
+        const op = opMap[r.operatorId] || { name: 'Unknown', sn: '-' };
         return `
           <tr>
             <td>${esc(r.date)}</td>
-            <td><strong>${esc(op.name)}</strong><div style="font-size:0.7rem;color:var(--muted)">SN: ${esc(op.sn)}</div></td>
-            <td>${esc(op.unit)}</td>
+            <td><strong>${esc(op.name)}</strong> <span style="color:var(--muted)">(${esc(op.sn)})</span></td>
             <td><span class="badge">${esc(r.shift)}</span></td>
             <td><span style="color:#fbbf24;font-weight:700;">${esc(r.category)}</span></td>
             <td>${esc(r.note || '-')}</td>
             <td>
-              <button class="btn-sm" data-edit-id="${esc(r.id)}">Edit</button>
-              <button class="btn-sm btn-danger" data-del-id="${esc(r.id)}">Hapus</button>
+              <button class="btn-sm" data-edit-hist="${esc(r.id)}">Edit</button>
+              <button class="btn-sm btn-danger" data-del-hist="${esc(r.id)}">Hapus</button>
             </td>
           </tr>
         `;
       }).join('');
+    }
+
+    function renderOperatorsTable() {
+      const tbody = document.getElementById('operatorsBody');
+      tbody.innerHTML = state.operators.map(op => `
+        <tr>
+          <td><strong>${esc(op.sn)}</strong></td>
+          <td>${esc(op.name)}</td>
+          <td>${esc(op.role)}</td>
+          <td>${esc(op.unit)}</td>
+          <td><span class="badge">${esc(op.shift)}</span></td>
+          <td>${esc(op.tenure)}</td>
+          <td>${esc(op.simper)}</td>
+          <td>
+            <button class="btn-sm" data-edit-op="${esc(op.id)}">Edit</button>
+            <button class="btn-sm btn-danger" data-del-op="${esc(op.id)}">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
     }
 
     function renderAll() {
@@ -758,47 +995,81 @@
       renderRoster();
       renderPlayerPanel();
       renderHistoryTable();
+      renderOperatorsTable();
     }
 
-    // ====== MODAL FORM ======
-    function openFormModal(editId = null, prefillOpId = null) {
-      const mOp = document.getElementById('mOperator');
-      mOp.innerHTML = state.operators.map(o => `<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.sn)})</option>`).join('');
-      const modal = document.getElementById('formModal');
+    // ====== MODALS ======
+    function populateOperatorSelect(selId, prefillId = null) {
+      const el = document.getElementById(selId);
+      el.innerHTML = state.operators.map(o => `<option value="${esc(o.id)}">${esc(o.name)} (SN: ${esc(o.sn)})</option>`).join('');
+      if (prefillId) el.value = prefillId;
+    }
+
+    function openHistoryModal(editId = null, prefillOpId = null) {
+      populateOperatorSelect('hOperator', prefillOpId || state.selectedOpId);
       if (editId) {
-        const r = state.history.find(h => h.id === editId);
+        const r = state.history.find(x => x.id === editId);
         if (!r) return;
-        document.getElementById('formModalTitle').textContent = 'Edit Riwayat Perilaku';
-        document.getElementById('editId').value = r.id;
-        mOp.value = r.operatorId;
-        document.getElementById('mCategory').value = r.category;
-        document.getElementById('mDate').value = r.date;
-        document.getElementById('mShift').value = r.shift;
-        document.getElementById('mNote').value = r.note || '';
+        document.getElementById('historyModalTitle').textContent = 'Edit Catatan Perilaku';
+        document.getElementById('hEditId').value = r.id;
+        document.getElementById('hOperator').value = r.operatorId;
+        document.getElementById('hCategorySelect').value = r.category;
+        document.getElementById('hDateInput').value = r.date;
+        document.getElementById('hShiftInput').value = r.shift;
+        document.getElementById('hNoteInput').value = r.note || '';
       } else {
-        document.getElementById('formModalTitle').textContent = 'Tambah Riwayat Perilaku';
-        document.getElementById('editId').value = '';
-        if (prefillOpId) mOp.value = prefillOpId;
-        document.getElementById('mCategory').value = 'Telat';
-        document.getElementById('mDate').value = todayStr();
-        const op = state.operators.find(o => o.id === mOp.value);
-        document.getElementById('mShift').value = op ? op.shift : 'DS';
-        document.getElementById('mNote').value = '';
+        document.getElementById('historyModalTitle').textContent = 'Tambah Catatan Perilaku';
+        document.getElementById('hEditId').value = '';
+        document.getElementById('hDateInput').value = todayStr();
+        const op = state.operators.find(o => o.id === document.getElementById('hOperator').value);
+        document.getElementById('hShiftInput').value = op ? op.shift : 'DS';
+        document.getElementById('hNoteInput').value = '';
       }
-      modal.classList.add('open');
+      document.getElementById('historyModal').classList.add('open');
     }
 
-    function openDeleteModal(id) {
-      const r = state.history.find(h => h.id === id);
-      if (!r) return;
-      const op = state.operators.find(o => o.id === r.operatorId);
-      state.pendingDeleteId = id;
-      document.getElementById('deleteSummary').innerHTML =
-        `Yakin ingin menghapus catatan <b>${esc(r.category)}</b> untuk <b>${esc(op ? op.name : '')}</b> pada tanggal <b>${esc(r.date)}</b>? Credit score akan otomatis kembali +1.`;
-      document.getElementById('deleteModal').classList.add('open');
+    function openPunishmentModal(prefillOpId = null) {
+      populateOperatorSelect('pOperator', prefillOpId || state.selectedOpId);
+      document.getElementById('pType').value = 'Coaching';
+      document.getElementById('pDate').value = todayStr();
+      document.getElementById('pNote').value = '';
+      document.getElementById('punishmentModal').classList.add('open');
     }
 
-    // ====== EVENT LISTENERS ======
+    function openOperatorModal(editId = null) {
+      state.pendingCompressedPhoto = null;
+      document.getElementById('opPhotoFile').value = '';
+      document.getElementById('photoPreviewInfo').textContent = '';
+
+      if (editId) {
+        const op = state.operators.find(o => o.id === editId);
+        if (!op) return;
+        document.getElementById('opModalTitle').textContent = 'Edit Operator';
+        document.getElementById('opEditId').value = op.id;
+        document.getElementById('opSn').value = op.sn;
+        document.getElementById('opName').value = op.name;
+        document.getElementById('opRole').value = op.role;
+        document.getElementById('opTenure').value = op.tenure;
+        document.getElementById('opUnit').value = op.unit;
+        document.getElementById('opShift').value = op.shift;
+        document.getElementById('opSimper').value = op.simper || '';
+      } else {
+        document.getElementById('opModalTitle').textContent = 'Tambah Operator';
+        document.getElementById('opEditId').value = '';
+        ['opSn', 'opName', 'opRole', 'opTenure', 'opSimper'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('opUnit').value = 'OHT 777';
+        document.getElementById('opShift').value = 'DS';
+      }
+      document.getElementById('operatorModal').classList.add('open');
+    }
+
+    function askDelete(kind, id, summary) {
+      state.pendingDelete = { kind, id };
+      document.getElementById('confirmText').innerHTML = summary;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    // ====== INIT & EVENTS ======
     document.addEventListener('DOMContentLoaded', () => {
       loadLocal();
       updateConnUI();
@@ -807,28 +1078,29 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
-
       window.addEventListener('online', () => { updateConnUI(); syncFromServer(true); });
       window.addEventListener('offline', updateConnUI);
 
+      // Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          state.activeTab = btn.dataset.tab;
-          const isRoster = state.activeTab === 'roster';
-          document.getElementById('viewRoster').classList.toggle('hidden', !isRoster);
-          document.getElementById('rosterFilterBar').classList.toggle('hidden', !isRoster);
-          document.getElementById('viewHistory').classList.toggle('hidden', isRoster);
-          document.getElementById('historyFilterBar').classList.toggle('hidden', isRoster);
+          const t = btn.dataset.tab;
+          document.getElementById('viewRoster').classList.toggle('hidden', t !== 'roster');
+          document.getElementById('rosterFilterBar').classList.toggle('hidden', t !== 'roster');
+          document.getElementById('viewHistory').classList.toggle('hidden', t !== 'history');
+          document.getElementById('historyFilterBar').classList.toggle('hidden', t !== 'history');
+          document.getElementById('viewOperators').classList.toggle('hidden', t !== 'operators');
         });
       });
 
-      ['fSearch', 'fUnit', 'fShift', 'fStatus'].forEach(id => {
+      // Filters
+      ['fSearch', 'fUnit', 'fShift', 'fPunishment', 'fStatus'].forEach(id => {
         document.getElementById(id).addEventListener('input', renderRoster);
       });
       document.getElementById('btnResetRoster').addEventListener('click', () => {
-        ['fSearch', 'fUnit', 'fShift', 'fStatus'].forEach(id => document.getElementById(id).value = '');
+        ['fSearch', 'fUnit', 'fShift', 'fPunishment', 'fStatus'].forEach(id => document.getElementById(id).value = '');
         renderRoster();
       });
       ['hSearch', 'hCategory', 'hShift', 'hDateFrom', 'hDateTo'].forEach(id => {
@@ -839,80 +1111,200 @@
         renderHistoryTable();
       });
 
+      // Row select & CRUD triggers
       document.getElementById('rosterBody').addEventListener('click', (e) => {
         const tr = e.target.closest('tr[data-op-id]');
         if (!tr) return;
         state.selectedOpId = tr.dataset.opId;
-        state.playerCatFilter = '';
         renderRoster();
         renderPlayerPanel();
       });
 
       document.body.addEventListener('click', (e) => {
-        const editBtn = e.target.closest('[data-edit-id]');
-        if (editBtn) { e.stopPropagation(); openFormModal(editBtn.dataset.editId); return; }
-        const delBtn = e.target.closest('[data-del-id]');
-        if (delBtn) { e.stopPropagation(); openDeleteModal(delBtn.dataset.delId); return; }
+        const eh = e.target.closest('[data-edit-hist]');
+        if (eh) { e.stopPropagation(); openHistoryModal(eh.dataset.editHist); return; }
+        const dh = e.target.closest('[data-del-hist]');
+        if (dh) { e.stopPropagation(); askDelete('history', dh.dataset.delHist, 'Hapus catatan perilaku ini? Score akan kembali +1.'); return; }
+        const dp = e.target.closest('[data-del-pun]');
+        if (dp) { e.stopPropagation(); askDelete('punishment', dp.dataset.delPun, 'Hapus rekaman punishment ini? Poin potongan akan dikembalikan.'); return; }
+        const eo = e.target.closest('[data-edit-op]');
+        if (eo) { e.stopPropagation(); openOperatorModal(eo.dataset.editOp); return; }
+        const dop = e.target.closest('[data-del-op]');
+        if (dop) { e.stopPropagation(); askDelete('operator', dop.dataset.delOp, 'Hapus data operator ini dari daftar?'); return; }
       });
 
-      document.getElementById('btnAddHistory').addEventListener('click', () => openFormModal(null, state.selectedOpId));
       document.getElementById('btnSync').addEventListener('click', () => syncFromServer(false));
-      document.getElementById('btnSettings').addEventListener('click', () => {
-        document.getElementById('sGasUrl').value = getGasUrl();
-        document.getElementById('settingsModal').classList.add('open');
+      document.getElementById('btnAddHistory').addEventListener('click', () => openHistoryModal(null, state.selectedOpId));
+      document.getElementById('btnAddPunishment').addEventListener('click', () => openPunishmentModal(state.selectedOpId));
+      document.getElementById('btnAddOperator').addEventListener('click', () => openOperatorModal(null));
+
+      // Close modals
+      document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.target).classList.remove('open'));
       });
 
+      // History form submit
       document.getElementById('historyForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const editId = document.getElementById('editId').value;
-        const payloadData = {
+        const editId = document.getElementById('hEditId').value;
+        const data = {
           id: editId || ('HIS-' + Date.now()),
-          operatorId: document.getElementById('mOperator').value,
-          category: document.getElementById('mCategory').value,
-          date: document.getElementById('mDate').value,
-          shift: document.getElementById('mShift').value,
-          note: document.getElementById('mNote').value.trim()
+          operatorId: document.getElementById('hOperator').value,
+          category: document.getElementById('hCategorySelect').value,
+          date: document.getElementById('hDateInput').value,
+          shift: document.getElementById('hShiftInput').value,
+          note: document.getElementById('hNoteInput').value.trim()
+        };
+        if (editId) {
+          const idx = state.history.findIndex(x => x.id === editId);
+          if (idx > -1) state.history[idx] = data;
+          await sendMutation({ action: 'editHistory', data });
+          showToast('✅ Riwayat diperbarui');
+        } else {
+          state.history.push(data);
+          await sendMutation({ action: 'addHistory', data });
+          showToast('✅ Catatan ditambahkan (-1 Poin)');
+        }
+        saveLocal();
+        renderAll();
+        document.getElementById('historyModal').classList.remove('open');
+      });
+
+      // Punishment form submit
+      document.getElementById('punishmentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const type = document.getElementById('pType').value;
+        const pts = PUNISHMENT_POINTS[type] || 5;
+        const data = {
+          id: 'PUN-' + Date.now(),
+          operatorId: document.getElementById('pOperator').value,
+          type,
+          points: pts,
+          date: document.getElementById('pDate').value,
+          note: document.getElementById('pNote').value.trim()
+        };
+        state.punishments.push(data);
+        saveLocal();
+        renderAll();
+        document.getElementById('punishmentModal').classList.remove('open');
+        showToast(`⚖ ${type} dicatat (-${pts} Poin)`);
+        await sendMutation({ action: 'addPunishment', data });
+      });
+
+      // Photo compress input
+      document.getElementById('opPhotoFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const comp = await compressImageFile(file, 480, 0.72);
+        state.pendingCompressedPhoto = comp;
+        const kb = Math.round((comp.dataUrl.length * 3) / 4 / 1024);
+        document.getElementById('photoPreviewInfo').textContent = `Foto siap dikompres (~${kb} KB) & akan disimpan sesuai SN.`;
+      });
+
+      // Operator form submit
+      document.getElementById('operatorForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('opEditId').value;
+        const opData = {
+          id: editId || ('OP-' + Date.now()),
+          sn: document.getElementById('opSn').value.trim(),
+          name: document.getElementById('opName').value.trim(),
+          role: document.getElementById('opRole').value.trim(),
+          tenure: document.getElementById('opTenure').value.trim(),
+          unit: document.getElementById('opUnit').value,
+          shift: document.getElementById('opShift').value,
+          simper: document.getElementById('opSimper').value.trim()
         };
 
         if (editId) {
-          const idx = state.history.findIndex(h => h.id === editId);
-          if (idx > -1) state.history[idx] = payloadData;
-          saveLocal();
-          renderAll();
-          document.getElementById('formModal').classList.remove('open');
-          showToast('✅ Riwayat diperbarui');
-          await sendMutation({ action: 'editHistory', data: payloadData });
+          const idx = state.operators.findIndex(x => x.id === editId);
+          if (idx > -1) state.operators[idx] = opData;
+          await sendMutation({ action: 'editOperator', data: opData });
         } else {
-          state.history.push(payloadData);
-          saveLocal();
-          renderAll();
-          document.getElementById('formModal').classList.remove('open');
-          showToast('✅ Riwayat ditambahkan (Score -1)');
-          await sendMutation({ action: 'addHistory', data: payloadData });
+          state.operators.push(opData);
+          await sendMutation({ action: 'addOperator', data: opData });
         }
-      });
 
-      document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
-        const id = state.pendingDeleteId;
-        if (!id) return;
-        state.history = state.history.filter(h => h.id !== id);
+        if (state.pendingCompressedPhoto && opData.sn) {
+          setPhotoCache(opData.sn, state.pendingCompressedPhoto.dataUrl);
+          await sendMutation({
+            action: 'uploadPhoto',
+            sn: opData.sn,
+            base64: state.pendingCompressedPhoto.dataUrl,
+            mimeType: state.pendingCompressedPhoto.mimeType
+          });
+        }
+
         saveLocal();
         renderAll();
-        document.getElementById('deleteModal').classList.remove('open');
-        showToast('🗑️ Riwayat dihapus (Score +1)');
-        await sendMutation({ action: 'deleteHistory', id });
+        document.getElementById('operatorModal').classList.remove('open');
+        showToast('✅ Data operator tersimpan');
       });
 
-      document.getElementById('btnCancelForm').addEventListener('click', () => document.getElementById('formModal').classList.remove('open'));
-      document.getElementById('btnCancelDelete').addEventListener('click', () => document.getElementById('deleteModal').classList.remove('open'));
-      document.getElementById('btnCancelSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
-      document.getElementById('btnSaveSettings').addEventListener('click', () => {
-        localStorage.setItem(URL_KEY, document.getElementById('sGasUrl').value.trim());
-        document.getElementById('settingsModal').classList.remove('open');
-        syncFromServer(false);
+      // Bulk upload CSV file
+      document.getElementById('csvFileInput').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => { document.getElementById('bulkText').value = reader.result; };
+        reader.readAsText(f);
       });
 
-      if (getGasUrl()) syncFromServer(true);
+      document.getElementById('btnProcessBulk').addEventListener('click', async () => {
+        const raw = document.getElementById('bulkText').value.trim();
+        if (!raw) return showToast('Masukkan data CSV terlebih dahulu.');
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const added = [];
+
+        lines.forEach((line, idx) => {
+          const sep = line.includes(';') ? ';' : ',';
+          const cols = line.split(sep).map(c => c.trim());
+          if (!cols[0] || !cols[1]) return;
+          if (idx === 0 && cols[0].toLowerCase() === 'sn') return; // skip header jika ada
+          const item = {
+            id: 'OP-' + Date.now() + '-' + idx,
+            sn: cols[0],
+            name: cols[1],
+            role: cols[2] || 'Operator',
+            unit: cols[3] || 'OHT 777',
+            shift: (cols[4] || 'DS').toUpperCase() === 'NS' ? 'NS' : 'DS',
+            tenure: cols[5] || '1 Tahun',
+            simper: cols[6] || 'SIMPER Aktif'
+          };
+          state.operators.push(item);
+          added.push(item);
+        });
+
+        if (!added.length) return showToast('Tidak ada baris valid untuk diupload.');
+        saveLocal();
+        renderAll();
+        document.getElementById('bulkText').value = '';
+        showToast(`✅ ${added.length} operator berhasil ditambahkan`);
+        await sendMutation({ action: 'bulkOperators', operators: added });
+      });
+
+      // Confirm delete
+      document.getElementById('btnDoDelete').addEventListener('click', async () => {
+        const pd = state.pendingDelete;
+        if (!pd) return;
+        if (pd.kind === 'history') {
+          state.history = state.history.filter(x => x.id !== pd.id);
+          await sendMutation({ action: 'deleteHistory', id: pd.id });
+        } else if (pd.kind === 'punishment') {
+          state.punishments = state.punishments.filter(x => x.id !== pd.id);
+          await sendMutation({ action: 'deletePunishment', id: pd.id });
+        } else if (pd.kind === 'operator') {
+          state.operators = state.operators.filter(x => x.id !== pd.id);
+          if (state.selectedOpId === pd.id) state.selectedOpId = null;
+          await sendMutation({ action: 'deleteOperator', id: pd.id });
+        }
+        saveLocal();
+        renderAll();
+        document.getElementById('confirmModal').classList.remove('open');
+        showToast('🗑️ Data dihapus');
+      });
+
+      syncFromServer(true);
     });
   </script>
 </body>
