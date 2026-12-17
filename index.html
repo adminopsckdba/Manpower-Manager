@@ -1,1 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manpower Manager — Site DBA | Cipta Kridatama</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #16223a;
+      --border: #243351;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --blue: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 16px 20px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .brand p { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel-2);
+    }
+    .badge-online { color: var(--emerald); border-color: rgba(16,185,129,0.4); }
+    .badge-offline { color: var(--rose); border-color: rgba(244,63,94,0.4); }
+    .badge-mtd { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover { border-color: var(--accent); background: #1e2d4d; }
+    .btn-primary { background: var(--blue); border-color: #0ea5e9; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger { background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.5); color: #fda4af; }
+    .btn-danger:hover { background: rgba(244,63,94,0.3); }
+    .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
 
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 1.7rem; font-weight: 800; margin-top: 6px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 12px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 14px;
+    }
+    .filter-bar input, .filter-bar select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 8px; font-size: 0.82rem; min-width: 140px;
+    }
+    .filter-bar input[type="search"] { flex: 1; min-width: 180px; }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 1024px) {
+      .layout.with-panel { grid-template-columns: 1.65fr 1fr; }
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--panel-2); color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    tbody tr { cursor: pointer; transition: 0.12s; }
+    tbody tr:hover { background: rgba(56,189,248,0.08); }
+    tbody tr.selected { background: rgba(56,189,248,0.16); }
+
+    .score-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.8rem;
+    }
+    .score-elite { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .score-good { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .score-warn { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .score-crit { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+
+    .cnt-zero { color: #475569; }
+    .cnt-bad { color: #fbbf24; font-weight: 700; }
+
+    /* Scouting Report / Player Card */
+    .player-panel { padding: 16px; display: none; }
+    .player-panel.open { display: block; }
+    .player-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px;
+    }
+    .player-score-box {
+      text-align: center; background: var(--panel-2); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 12px; min-width: 78px;
+    }
+    .player-score-box .num { font-size: 1.9rem; font-weight: 900; line-height: 1; }
+    .player-score-box .lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .radar-wrap { display: flex; justify-content: center; margin: 10px 0; }
+    .hist-item {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px;
+    }
+    .hist-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
+      align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 460px; padding: 20px;
+    }
+    .modal h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.85rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      border: 1px solid var(--accent); padding: 10px 16px; border-radius: 10px;
+      font-size: 0.82rem; display: none; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>⚽ Manpower Manager — Site DBA</h1>
+        <p>
+          Cipta Kridatama • Performance &amp; Credit Score System
+          <span class="badge badge-mtd">MTD (Desember 2026)</span>
+          <span id="connBadge" class="badge badge-online">● Online</span>
+          <span id="queueBadge" class="badge hidden" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);">⏳ 0 Pending</span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="btnSync" title="Sinkronkan dengan Google Sheets">🔄 Sync</button>
+        <button id="btnSettings" title="Atur URL Google Apps Script">⚙ API</button>
+        <button id="btnAddHistory" class="btn-primary">＋ Tambah Riwayat</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="roster">📋 Squad Roster</button>
+      <button class="tab-btn" data-tab="history">🕒 Semua Riwayat (Log MTD)</button>
+    </div>
+
+    <!-- Filter Bar Roster -->
+    <div id="rosterFilterBar" class="filter-bar">
+      <input type="search" id="fSearch" placeholder="Cari Nama / SN Operator..." />
+      <select id="fUnit">
+        <option value="">Semua Unit</option>
+        <option value="OHT 777">OHT 777</option>
+        <option value="A2B/Excavator">A2B/Excavator</option>
+        <option value="DT">DT</option>
+        <option value="Dozer">Dozer</option>
+      </select>
+      <select id="fShift">
+        <option value="">Semua Shift</option>
+        <option value="DS">DS (Day Shift)</option>
+        <option value="NS">NS (Night Shift)</option>
+      </select>
+      <select id="fStatus">
+        <option value="">Semua Status Score</option>
+        <option value="elite">Elite (98-100)</option>
+        <option value="good">Baik (95-97)</option>
+        <option value="warn">Perhatian (90-94)</option>
+        <option value="crit">Kritis (&lt;90)</option>
+      </select>
+      <button id="btnResetRoster">Reset</button>
+    </div>
+
+    <!-- Filter Bar History -->
+    <div id="historyFilterBar" class="filter-bar hidden">
+      <input type="search" id="hSearch" placeholder="Cari Nama / SN / Catatan..." />
+      <select id="hCategory">
+        <option value="">Semua Kategori</option>
+        <option value="Telat">Telat</option>
+        <option value="Fatigue">Fatigue</option>
+        <option value="Medic">Medic</option>
+        <option value="Minta Spare">Minta Spare</option>
+        <option value="Tidak Change Shift">Tidak Change Shift</option>
+        <option value="Breakdown Akhir Shift">Breakdown Akhir Shift</option>
+      </select>
+      <select id="hShift">
+        <option value="">Semua Shift</option>
+        <option value="DS">DS</option>
+        <option value="NS">NS</option>
+      </select>
+      <input type="date" id="hDateFrom" title="Dari tanggal" />
+      <input type="date" id="hDateTo" title="Sampai tanggal" />
+      <button id="btnResetHistory">Reset</button>
+    </div>
+
+    <!-- View: Squad Roster + Player Card -->
+    <div id="viewRoster" class="layout">
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Unit</th>
+              <th>Shift</th>
+              <th>Telat</th>
+              <th>Fatigue</th>
+              <th>Medic</th>
+              <th>Spare</th>
+              <th>Chg Shift</th>
+              <th>BD Akhir</th>
+              <th>Credit Score</th>
+            </tr>
+          </thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+
+      <div id="playerPanel" class="card player-panel"></div>
+    </div>
+
+    <!-- View: All History -->
+    <div id="viewHistory" class="card table-wrap hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Operator</th>
+            <th>Unit</th>
+            <th>Shift</th>
+            <th>Kategori</th>
+            <th>Catatan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Riwayat -->
+  <div id="formModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="formModalTitle">Tambah Riwayat Perilaku</h3>
+      <form id="historyForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>Operator *</label>
+          <select id="mOperator" required></select>
+        </div>
+        <div class="form-group">
+          <label>Kategori Perilaku *</label>
+          <select id="mCategory" required>
+            <option value="Telat">Telat</option>
+            <option value="Fatigue">Fatigue</option>
+            <option value="Medic">Medic</option>
+            <option value="Minta Spare">Minta Spare</option>
+            <option value="Tidak Change Shift">Tidak Change Shift</option>
+            <option value="Breakdown Akhir Shift">Breakdown Akhir Shift</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label>Tanggal *</label>
+            <input type="date" id="mDate" required />
+          </div>
+          <div>
+            <label>Shift *</label>
+            <select id="mShift" required>
+              <option value="DS">DS</option>
+              <option value="NS">NS</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan / Keterangan</label>
+          <textarea id="mNote" rows="2" placeholder="Detail kejadian..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelForm">Batal</button>
+          <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Konfirmasi Hapus Riwayat</h3>
+      <p id="deleteSummary" style="font-size:0.86rem;color:var(--muted);line-height:1.5;"></p>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelDelete">Batal</button>
+        <button type="button" id="btnConfirmDelete" class="btn-danger">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan URL Apps Script -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>⚙ Pengaturan Database Google Apps Script</h3>
+      <div class="form-group">
+        <label>Web App URL Apps Script</label>
+        <input type="url" id="sGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+        Saat disimpan &amp; disinkronkan, data tersimpan di Google Sheets &amp; di-cache lokal agar tetap berjalan <b>offline</b>.
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelSettings">Tutup</button>
+        <button type="button" id="btnSaveSettings" class="btn-primary">Simpan &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ====== KONFIGURASI ======
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdn6Ujj2DmVLpO8hTVrWXZdRwxZynqeiwZZ_A1NTD6c9SMxRre7zagOL3bkVnGQbHIlw/exec';
+    const CATEGORIES = [
+      'Telat', 'Fatigue', 'Medic',
+      'Minta Spare', 'Tidak Change Shift', 'Breakdown Akhir Shift'
+    ];
+    const STORAGE_KEY = 'manpower_dba_state_v1';
+    const QUEUE_KEY = 'manpower_dba_queue_v1';
+    const URL_KEY = 'manpower_dba_gas_url';
+
+    const SEED_OPERATORS = [
+      { id: 'OP-01', sn: '100421', name: 'Budi Santoso', unit: 'OHT 777', shift: 'DS', tenure: '5 Tahun', role: 'Senior Operator' },
+      { id: 'OP-02', sn: '100422', name: 'Agus Pratama', unit: 'A2B/Excavator', shift: 'DS', tenure: '4 Tahun', role: 'Main Operator' },
+      { id: 'OP-03', sn: '100423', name: 'Rizky Hidayat', unit: 'DT', shift: 'NS', tenure: '3 Tahun', role: 'Operator' },
+      { id: 'OP-04', sn: '100424', name: 'Dedi Kurniawan', unit: 'Dozer', shift: 'DS', tenure: '6 Tahun', role: 'Senior Operator' },
+      { id: 'OP-05', sn: '100425', name: 'Hendra Wijaya', unit: 'OHT 777', shift: 'NS', tenure: '2 Tahun', role: 'Operator' },
+      { id: 'OP-06', sn: '100426', name: 'Eko Saputra', unit: 'A2B/Excavator', shift: 'DS', tenure: '7 Tahun', role: 'Lead Operator' },
+      { id: 'OP-07', sn: '100427', name: 'Fajar Nugroho', unit: 'DT', shift: 'DS', tenure: '1 Tahun', role: 'Junior Operator' },
+      { id: 'OP-08', sn: '100428', name: 'Yusuf Maulana', unit: 'Dozer', shift: 'NS', tenure: '4 Tahun', role: 'Main Operator' },
+      { id: 'OP-09', sn: '100429', name: 'Andi Setiawan', unit: 'OHT 777', shift: 'DS', tenure: '3 Tahun', role: 'Operator' },
+      { id: 'OP-10', sn: '100430', name: 'Wahyu Ramadhan', unit: 'DT', shift: 'NS', tenure: '2 Tahun', role: 'Operator' },
+      { id: 'OP-11', sn: '100431', name: 'Surya Permana', unit: 'A2B/Excavator', shift: 'NS', tenure: '5 Tahun', role: 'Senior Operator' },
+      { id: 'OP-12', sn: '100432', name: 'Joko Susilo', unit: 'Dozer', shift: 'DS', tenure: '3 Tahun', role: 'Operator' }
+    ];
+    const SEED_HISTORY = [
+      { id: 'HIS-1001', operatorId: 'OP-01', category: 'Telat', date: '2026-12-03', shift: 'DS', note: 'Terlambat apel pagi 15 menit' },
+      { id: 'HIS-1002', operatorId: 'OP-03', category: 'Fatigue', date: '2026-12-05', shift: 'NS', note: 'Microsleep terdeteksi jam 03:10' },
+      { id: 'HIS-1003', operatorId: 'OP-03', category: 'Medic', date: '2026-12-08', shift: 'NS', note: 'Kunjungan medic pusing ringan' },
+      { id: 'HIS-1004', operatorId: 'OP-05', category: 'Minta Spare', date: '2026-12-10', shift: 'NS', note: 'Minta pergantian unit saat loading' },
+      { id: 'HIS-1005', operatorId: 'OP-07', category: 'Tidak Change Shift', date: '2026-12-11', shift: 'DS', note: 'Tidak mengikuti briefing change shift' },
+      { id: 'HIS-1006', operatorId: 'OP-07', category: 'Breakdown Akhir Shift', date: '2026-12-12', shift: 'DS', note: 'Parkir unit sebelum jam selesai shift' },
+      { id: 'HIS-1007', operatorId: 'OP-10', category: 'Telat', date: '2026-12-14', shift: 'NS', note: 'Terlambat naik bus site' }
+    ];
+
+    let state = {
+      operators: [],
+      history: [],
+      selectedOpId: null,
+      playerCatFilter: '',
+      activeTab: 'roster',
+      pendingDeleteId: null
+    };
+
+    // ====== UTILITIES ======
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+    const getGasUrl = () => (localStorage.getItem(URL_KEY) || DEFAULT_GAS_URL || '').trim();
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.operators = Array.isArray(parsed.operators) && parsed.operators.length ? parsed.operators : SEED_OPERATORS;
+          state.history = Array.isArray(parsed.history) ? parsed.history : SEED_HISTORY;
+          return;
+        }
+      } catch (e) {}
+      state.operators = SEED_OPERATORS.slice();
+      state.history = SEED_HISTORY.slice();
+    }
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        operators: state.operators,
+        history: state.history
+      }));
+    }
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveQueue(q) {
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+      updateConnUI();
+    }
+    function enqueue(item) {
+      const q = getQueue();
+      q.push(item);
+      saveQueue(q);
+    }
+
+    function updateConnUI() {
+      const badge = document.getElementById('connBadge');
+      const qBadge = document.getElementById('queueBadge');
+      const online = navigator.onLine;
+      badge.textContent = online ? '● Online' : '● Offline';
+      badge.className = 'badge ' + (online ? 'badge-online' : 'badge-offline');
+      const qLen = getQueue().length;
+      if (qLen > 0) {
+        qBadge.textContent = `⏳ ${qLen} Pending`;
+        qBadge.classList.remove('hidden');
+      } else {
+        qBadge.classList.add('hidden');
+      }
+    }
+
+    // ====== SYNC DENGAN GOOGLE APPS SCRIPT ======
+    async function postToGas(payload) {
+      const url = getGasUrl();
+      const res = await fetch(url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
+    async function flushQueue() {
+      const url = getGasUrl();
+      if (!url || !navigator.onLine) return;
+      const q = getQueue();
+      if (!q.length) return;
+      const remaining = [];
+      for (const item of q) {
+        try {
+          const data = await postToGas(item);
+          if (!data.ok) remaining.push(item);
+        } catch (err) {
+          remaining.push(item);
+        }
+      }
+      saveQueue(remaining);
+    }
+
+    async function syncFromServer(silent = false) {
+      const url = getGasUrl();
+      if (!url) {
+        if (!silent) showToast('Atur URL Apps Script dulu di tombol ⚙ API.');
+        return;
+      }
+      if (!navigator.onLine) {
+        if (!silent) showToast('Sedang offline — menggunakan data cache lokal.');
+        return;
+      }
+      try {
+        await flushQueue();
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=getAll&_t=${Date.now()}`, {
+          cache: 'no-store',
+          redirect: 'follow'
+        });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (data.ok) {
+          state.operators = Array.isArray(data.operators) ? data.operators : state.operators;
+          state.history = Array.isArray(data.history) ? data.history : state.history;
+          saveLocal();
+          renderAll();
+          if (!silent) showToast('✅ Tersinkron dengan Google Sheets!');
+        } else {
+          if (!silent) showToast('Gagal sync: ' + (data.error || 'unknown'));
+        }
+      } catch (e) {
+        if (!silent) showToast('Gagal terhubung ke Apps Script. Cek URL & akses "Anyone".');
+      }
+    }
+
+    async function sendMutation(payload) {
+      const url = getGasUrl();
+      if (!url || !navigator.onLine) {
+        if (url) enqueue(payload);
+        return;
+      }
+      try {
+        const data = await postToGas(payload);
+        if (!data.ok) enqueue(payload);
+      } catch (e) {
+        enqueue(payload);
+      }
+    }
+
+    // ====== KALKULASI SCORE ======
+    function getOpStats(opId) {
+      const counts = {};
+      CATEGORIES.forEach(c => counts[c] = 0);
+      const records = state.history.filter(h => h.operatorId === opId);
+      records.forEach(r => {
+        if (counts[r.category] !== undefined) counts[r.category]++;
+      });
+      const total = records.length;
+      const score = Math.max(0, 100 - total);
+      let status = 'elite', label = 'Elite';
+      if (score < 90) { status = 'crit'; label = 'Kritis'; }
+      else if (score < 95) { status = 'warn'; label = 'Perhatian'; }
+      else if (score < 98) { status = 'good'; label = 'Baik'; }
+      return { counts, total, score, status, label, records };
+    }
+
+    // ====== RENDER ======
+    function renderKPIs() {
+      const totalOp = state.operators.length;
+      const statsList = state.operators.map(o => getOpStats(o.id));
+      const avg = totalOp ? (statsList.reduce((a, b) => a + b.score, 0) / totalOp).toFixed(1) : '0.0';
+      const totalInc = state.history.length;
+      const critCount = statsList.filter(s => s.score < 90).length;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Operator</div><div class="kpi-value">${totalOp}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rata-rata Credit Score</div><div class="kpi-value" style="color:var(--emerald)">${avg}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Catatan MTD</div><div class="kpi-value" style="color:var(--gold)">${totalInc}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Operator Kritis (&lt;90)</div><div class="kpi-value" style="color:var(--rose)">${critCount}</div></div>
+      `;
+    }
+
+    function renderRoster() {
+      const q = document.getElementById('fSearch').value.trim().toLowerCase();
+      const unit = document.getElementById('fUnit').value;
+      const shift = document.getElementById('fShift').value;
+      const status = document.getElementById('fStatus').value;
+
+      const rows = state.operators
+        .map(op => ({ op, st: getOpStats(op.id) }))
+        .filter(({ op, st }) => {
+          if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q))) return false;
+          if (unit && op.unit !== unit) return false;
+          if (shift && op.shift !== shift) return false;
+          if (status && st.status !== status) return false;
+          return true;
+        })
+        .sort((a, b) => a.st.score - b.st.score);
+
+      const tbody = document.getElementById('rosterBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada operator sesuai filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ op, st }) => {
+        const cls = op.id === state.selectedOpId ? 'selected' : '';
+        const cntCell = c => `<td class="${st.counts[c] ? 'cnt-bad' : 'cnt-zero'}">${st.counts[c]}</td>`;
+        return `
+          <tr class="${cls}" data-op-id="${esc(op.id)}">
+            <td><strong>${esc(op.name)}</strong><div style="font-size:0.7rem;color:var(--muted)">SN: ${esc(op.sn)} • ${esc(op.role)}</div></td>
+            <td>${esc(op.unit)}</td>
+            <td><span class="badge">${esc(op.shift)}</span></td>
+            ${CATEGORIES.map(cntCell).join('')}
+            <td><span class="score-pill score-${st.status}">${st.score}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function buildRadarSVG(counts) {
+      const cx = 130, cy = 120, r = 82, n = CATEGORIES.length;
+      const labels = ['Telat', 'Fatigue', 'Medic', 'Spare', 'Chg Shift', 'BD Akhir'];
+      const pts = [];
+      let grid = '', axes = '', lbls = '';
+
+      [0.25, 0.5, 0.75, 1].forEach(lvl => {
+        const gPts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          gPts.push(`${(cx + r * lvl * Math.cos(ang)).toFixed(1)},${(cy + r * lvl * Math.sin(ang)).toFixed(1)}`);
+        }
+        grid += `<polygon points="${gPts.join(' ')}" fill="none" stroke="#243351" stroke-width="1"/>`;
+      });
+
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + r * Math.cos(ang);
+        const y2 = cy + r * Math.sin(ang);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#243351" stroke-width="1"/>`;
+        const lx = cx + (r + 22) * Math.cos(ang);
+        const ly = cy + (r + 16) * Math.sin(ang) + 4;
+        lbls += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="middle">${labels[i]}</text>`;
+
+        const val = Math.max(0.15, 1 - (counts[CATEGORIES[i]] || 0) * 0.2);
+        pts.push(`${(cx + r * val * Math.cos(ang)).toFixed(1)},${(cy + r * val * Math.sin(ang)).toFixed(1)}`);
+      }
+
+      return `
+        <svg width="260" height="240" viewBox="0 0 260 240">
+          ${grid}${axes}
+          <polygon points="${pts.join(' ')}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
+          ${lbls}
+        </svg>`;
+    }
+
+    function renderPlayerPanel() {
+      const panel = document.getElementById('playerPanel');
+      const layout = document.getElementById('viewRoster');
+      if (!state.selectedOpId) {
+        panel.classList.remove('open');
+        layout.classList.remove('with-panel');
+        return;
+      }
+      const op = state.operators.find(o => o.id === state.selectedOpId);
+      if (!op) {
+        state.selectedOpId = null;
+        panel.classList.remove('open');
+        layout.classList.remove('with-panel');
+        return;
+      }
+      const st = getOpStats(op.id);
+      layout.classList.add('with-panel');
+      panel.classList.add('open');
+
+      const filteredHist = st.records
+        .filter(r => !state.playerCatFilter || r.category === state.playerCatFilter)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const catOpts = ['<option value="">Semua Kategori</option>']
+        .concat(CATEGORIES.map(c => `<option value="${esc(c)}" ${state.playerCatFilter === c ? 'selected' : ''}>${esc(c)}</option>`))
+        .join('');
+
+      const histHtml = filteredHist.length ? filteredHist.map(r => `
+        <div class="hist-item">
+          <div>
+            <div style="font-weight:700;font-size:0.82rem;">${esc(r.category)}</div>
+            <div class="hist-meta">${esc(r.date)} • Shift ${esc(r.shift)} ${r.note ? '• ' + esc(r.note) : ''}</div>
+          </div>
+          <div style="display:flex;gap:4px;align-items:flex-start;">
+            <button class="btn-sm" data-edit-id="${esc(r.id)}">Edit</button>
+            <button class="btn-sm btn-danger" data-del-id="${esc(r.id)}">Hapus</button>
+          </div>
+        </div>
+      `).join('') : '<div style="font-size:0.8rem;color:var(--muted);text-align:center;padding:12px;">Belum ada catatan perilaku.</div>';
+
+      panel.innerHTML = `
+        <div class="player-header">
+          <div>
+            <div style="font-size:0.7rem;color:var(--accent);text-transform:uppercase;font-weight:700;">Scouting Report</div>
+            <h2 style="margin:2px 0;font-size:1.15rem;">${esc(op.name)}</h2>
+            <div style="font-size:0.78rem;color:var(--muted);">SN: ${esc(op.sn)} • ${esc(op.unit)} • Shift ${esc(op.shift)} • ${esc(op.tenure)}</div>
+          </div>
+          <div class="player-score-box">
+            <div class="num" style="color:${st.score < 90 ? 'var(--rose)' : st.score < 95 ? 'var(--gold)' : 'var(--emerald)'}">${st.score}</div>
+            <div class="lbl">${st.label}</div>
+          </div>
+        </div>
+        <div class="radar-wrap">${buildRadarSVG(st.counts)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;">
+          <select id="playerCatSelect" style="background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:8px;font-size:0.78rem;">${catOpts}</select>
+          <button class="btn-primary btn-sm" id="btnAddForOp">＋ Catatan</button>
+        </div>
+        <div>${histHtml}</div>
+      `;
+
+      document.getElementById('playerCatSelect').addEventListener('change', (e) => {
+        state.playerCatFilter = e.target.value;
+        renderPlayerPanel();
+      });
+      document.getElementById('btnAddForOp').addEventListener('click', () => openFormModal(null, op.id));
+    }
+
+    function renderHistoryTable() {
+      const q = document.getElementById('hSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('hCategory').value;
+      const shift = document.getElementById('hShift').value;
+      const dFrom = document.getElementById('hDateFrom').value;
+      const dTo = document.getElementById('hDateTo').value;
+
+      const opMap = Object.fromEntries(state.operators.map(o => [o.id, o]));
+      const list = state.history
+        .filter(r => {
+          const op = opMap[r.operatorId] || { name: '', sn: '' };
+          if (q && !(op.name.toLowerCase().includes(q) || op.sn.toLowerCase().includes(q) || (r.note || '').toLowerCase().includes(q))) return false;
+          if (cat && r.category !== cat) return false;
+          if (shift && r.shift !== shift) return false;
+          if (dFrom && r.date < dFrom) return false;
+          if (dTo && r.date > dTo) return false;
+          return true;
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const tbody = document.getElementById('historyBody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada riwayat sesuai filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(r => {
+        const op = opMap[r.operatorId] || { name: 'Unknown', sn: '-', unit: '-' };
+        return `
+          <tr>
+            <td>${esc(r.date)}</td>
+            <td><strong>${esc(op.name)}</strong><div style="font-size:0.7rem;color:var(--muted)">SN: ${esc(op.sn)}</div></td>
+            <td>${esc(op.unit)}</td>
+            <td><span class="badge">${esc(r.shift)}</span></td>
+            <td><span style="color:#fbbf24;font-weight:700;">${esc(r.category)}</span></td>
+            <td>${esc(r.note || '-')}</td>
+            <td>
+              <button class="btn-sm" data-edit-id="${esc(r.id)}">Edit</button>
+              <button class="btn-sm btn-danger" data-del-id="${esc(r.id)}">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderRoster();
+      renderPlayerPanel();
+      renderHistoryTable();
+    }
+
+    // ====== MODAL FORM ======
+    function openFormModal(editId = null, prefillOpId = null) {
+      const mOp = document.getElementById('mOperator');
+      mOp.innerHTML = state.operators.map(o => `<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.sn)})</option>`).join('');
+      const modal = document.getElementById('formModal');
+      if (editId) {
+        const r = state.history.find(h => h.id === editId);
+        if (!r) return;
+        document.getElementById('formModalTitle').textContent = 'Edit Riwayat Perilaku';
+        document.getElementById('editId').value = r.id;
+        mOp.value = r.operatorId;
+        document.getElementById('mCategory').value = r.category;
+        document.getElementById('mDate').value = r.date;
+        document.getElementById('mShift').value = r.shift;
+        document.getElementById('mNote').value = r.note || '';
+      } else {
+        document.getElementById('formModalTitle').textContent = 'Tambah Riwayat Perilaku';
+        document.getElementById('editId').value = '';
+        if (prefillOpId) mOp.value = prefillOpId;
+        document.getElementById('mCategory').value = 'Telat';
+        document.getElementById('mDate').value = todayStr();
+        const op = state.operators.find(o => o.id === mOp.value);
+        document.getElementById('mShift').value = op ? op.shift : 'DS';
+        document.getElementById('mNote').value = '';
+      }
+      modal.classList.add('open');
+    }
+
+    function openDeleteModal(id) {
+      const r = state.history.find(h => h.id === id);
+      if (!r) return;
+      const op = state.operators.find(o => o.id === r.operatorId);
+      state.pendingDeleteId = id;
+      document.getElementById('deleteSummary').innerHTML =
+        `Yakin ingin menghapus catatan <b>${esc(r.category)}</b> untuk <b>${esc(op ? op.name : '')}</b> pada tanggal <b>${esc(r.date)}</b>? Credit score akan otomatis kembali +1.`;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+
+    // ====== EVENT LISTENERS ======
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocal();
+      updateConnUI();
+      renderAll();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      window.addEventListener('online', () => { updateConnUI(); syncFromServer(true); });
+      window.addEventListener('offline', updateConnUI);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.activeTab = btn.dataset.tab;
+          const isRoster = state.activeTab === 'roster';
+          document.getElementById('viewRoster').classList.toggle('hidden', !isRoster);
+          document.getElementById('rosterFilterBar').classList.toggle('hidden', !isRoster);
+          document.getElementById('viewHistory').classList.toggle('hidden', isRoster);
+          document.getElementById('historyFilterBar').classList.toggle('hidden', isRoster);
+        });
+      });
+
+      ['fSearch', 'fUnit', 'fShift', 'fStatus'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderRoster);
+      });
+      document.getElementById('btnResetRoster').addEventListener('click', () => {
+        ['fSearch', 'fUnit', 'fShift', 'fStatus'].forEach(id => document.getElementById(id).value = '');
+        renderRoster();
+      });
+      ['hSearch', 'hCategory', 'hShift', 'hDateFrom', 'hDateTo'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderHistoryTable);
+      });
+      document.getElementById('btnResetHistory').addEventListener('click', () => {
+        ['hSearch', 'hCategory', 'hShift', 'hDateFrom', 'hDateTo'].forEach(id => document.getElementById(id).value = '');
+        renderHistoryTable();
+      });
+
+      document.getElementById('rosterBody').addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-op-id]');
+        if (!tr) return;
+        state.selectedOpId = tr.dataset.opId;
+        state.playerCatFilter = '';
+        renderRoster();
+        renderPlayerPanel();
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) { e.stopPropagation(); openFormModal(editBtn.dataset.editId); return; }
+        const delBtn = e.target.closest('[data-del-id]');
+        if (delBtn) { e.stopPropagation(); openDeleteModal(delBtn.dataset.delId); return; }
+      });
+
+      document.getElementById('btnAddHistory').addEventListener('click', () => openFormModal(null, state.selectedOpId));
+      document.getElementById('btnSync').addEventListener('click', () => syncFromServer(false));
+      document.getElementById('btnSettings').addEventListener('click', () => {
+        document.getElementById('sGasUrl').value = getGasUrl();
+        document.getElementById('settingsModal').classList.add('open');
+      });
+
+      document.getElementById('historyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editId').value;
+        const payloadData = {
+          id: editId || ('HIS-' + Date.now()),
+          operatorId: document.getElementById('mOperator').value,
+          category: document.getElementById('mCategory').value,
+          date: document.getElementById('mDate').value,
+          shift: document.getElementById('mShift').value,
+          note: document.getElementById('mNote').value.trim()
+        };
+
+        if (editId) {
+          const idx = state.history.findIndex(h => h.id === editId);
+          if (idx > -1) state.history[idx] = payloadData;
+          saveLocal();
+          renderAll();
+          document.getElementById('formModal').classList.remove('open');
+          showToast('✅ Riwayat diperbarui');
+          await sendMutation({ action: 'editHistory', data: payloadData });
+        } else {
+          state.history.push(payloadData);
+          saveLocal();
+          renderAll();
+          document.getElementById('formModal').classList.remove('open');
+          showToast('✅ Riwayat ditambahkan (Score -1)');
+          await sendMutation({ action: 'addHistory', data: payloadData });
+        }
+      });
+
+      document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+        const id = state.pendingDeleteId;
+        if (!id) return;
+        state.history = state.history.filter(h => h.id !== id);
+        saveLocal();
+        renderAll();
+        document.getElementById('deleteModal').classList.remove('open');
+        showToast('🗑️ Riwayat dihapus (Score +1)');
+        await sendMutation({ action: 'deleteHistory', id });
+      });
+
+      document.getElementById('btnCancelForm').addEventListener('click', () => document.getElementById('formModal').classList.remove('open'));
+      document.getElementById('btnCancelDelete').addEventListener('click', () => document.getElementById('deleteModal').classList.remove('open'));
+      document.getElementById('btnCancelSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        localStorage.setItem(URL_KEY, document.getElementById('sGasUrl').value.trim());
+        document.getElementById('settingsModal').classList.remove('open');
+        syncFromServer(false);
+      });
+
+      if (getGasUrl()) syncFromServer(true);
+    });
+  </script>
+</body>
+</html>
