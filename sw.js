@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manpower-dba-v1';
+const CACHE_NAME = 'manpower-dba-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,9 +23,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const url = event.request.url;
-  // Jangan cache request API Google Apps Script
-  if (url.includes('script.google.com')) return;
+  if (event.request.url.includes('script.google.com')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
